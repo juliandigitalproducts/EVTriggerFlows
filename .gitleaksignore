@@ -1,0 +1,11 @@
+# .gitleaksignore – geprüfte Altlasten in der Historie (Format <commit>:<datei>:<regel>:<zeile>).
+# Nur nach Prüfung eintragen, nie ungeprüft aus SECRETS_SCAN_FINGERPRINTS übernehmen.
+
+# Fehlalarm (27.11.2026): HMAC-Testgeheimnisse in Unit-Tests – erfundene, deterministische Hex-Muster
+# (aufsteigende/absteigende Hex-Folgen 0-f bzw. (i+10)%16/(i+1)%16), kein echter Schlüssel.
+# Im aktuellen Stand zur Laufzeit erzeugt (kein Literal mehr); die alten Commits bleiben (kein History-Rewrite).
+3e8a60b189ffb12f924dba9554908381d6a6a76c:core/src/test/java/de/juliandigitalproducts/evtriggerflows/core/harness/HarnessPhone.kt:generic-api-key:40
+3e8a60b189ffb12f924dba9554908381d6a6a76c:core/src/test/java/de/juliandigitalproducts/evtriggerflows/core/harness/HarnessPhone.kt:generic-api-key:41
+ddeb7620d17ea73dea3705821703560421c9e0b7:app/src/test/java/de/juliandigitalproducts/evtriggerflows/ReviewFixesTest.kt:generic-api-key:77
+ddeb7620d17ea73dea3705821703560421c9e0b7:core/src/test/java/de/juliandigitalproducts/evtriggerflows/core/ActionTokensTest.kt:generic-api-key:10
+ddeb7620d17ea73dea3705821703560421c9e0b7:core/src/test/java/de/juliandigitalproducts/evtriggerflows/core/UnitsTest.kt:generic-api-key:21

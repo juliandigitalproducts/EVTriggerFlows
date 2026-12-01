@@ -1,0 +1,211 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+    <uses-permission android:name="android.permission.BLUETOOTH_SCAN"
+        tools:targetApi="s" />
+    <uses-permission android:name="android.permission.BLUETOOTH_CONNECT" tools:targetApi="s" />
+    <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />
+    <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />
+    <!-- Proximity unlock and background automations scan for the car while EV Trigger Flows is not on screen (also after a
+         restart). Android only reports the car's iBeacon advertisement to apps with location access, and in the
+         background that needs "Allow all the time". Only requested when proximity unlock is switched on. -->
+    <uses-permission android:name="android.permission.ACCESS_BACKGROUND_LOCATION" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_CONNECTED_DEVICE" />
+    <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
+    <uses-permission android:name="android.permission.NFC" />
+    <!-- "Display over other apps": lets a watch tap or an automation open the Tesla app / navigation
+         on the phone while EV Trigger Flows is in the background (Android blocks background activity starts otherwise). -->
+    <uses-permission android:name="android.permission.SYSTEM_ALERT_WINDOW" />
+    <uses-feature android:name="android.hardware.bluetooth_le" android:required="false" />
+    <uses-feature android:name="android.hardware.nfc" android:required="false" />
+    <uses-feature android:name="android.hardware.nfc.hce" android:required="false" />
+
+    <queries>
+        <!-- Receivers of the status broadcast (code review A8) -->
+        <package android:name="net.dinglisch.android.taskerm" />
+        <package android:name="com.arlosoft.macrodroid" />
+        <package android:name="com.llamalab.automate" />
+        <package android:name="com.teslamotors.tesla" />
+        <package android:name="com.google.android.apps.maps" />
+        <package android:name="com.waze" />
+        <intent>
+            <action android:name="android.intent.action.VIEW" />
+            <data android:scheme="geo" />
+        </intent>
+        <intent>
+            <action android:name="android.intent.action.VIEW" />
+            <data android:scheme="market" />
+        </intent>
+    </queries>
+
+    <application
+        android:name=".EvtfApp"
+        android:allowBackup="false"
+        android:dataExtractionRules="@xml/data_extraction_rules"
+        android:icon="@mipmap/ic_launcher"
+        android:label="@string/app_label"
+        android:roundIcon="@mipmap/ic_launcher_round"
+        android:supportsRtl="true"
+        android:theme="@style/Theme.Evtf.Starting">
+
+        <activity
+            android:name=".ui.MainActivity"
+            android:exported="true"
+            android:launchMode="singleTop"
+            android:theme="@style/Theme.Evtf.Starting">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+            <!-- Opened by EV Trigger Flows on the watch ("Pair this watch"): shows the watch-pairing assistant, nothing else. -->
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+                <data android:scheme="evtf" android:host="wear-pair" />
+            </intent-filter>
+        </activity>
+
+        <service
+            android:name=".automation.CommandService"
+            android:exported="false"
+            android:foregroundServiceType="connectedDevice" />
+
+        <!-- Proximity unlock: watches the car's Bluetooth signal while the setting is on. -->
+        <service
+            android:name=".proximity.ProximityService"
+            android:exported="false"
+            android:foregroundServiceType="connectedDevice" />
+
+        <service
+            android:name="androidx.work.impl.foreground.SystemForegroundService"
+            android:foregroundServiceType="connectedDevice"
+            tools:node="merge" />
+
+        <receiver
+            android:name=".proximity.ProximityBootReceiver"
+            android:exported="false">
+            <intent-filter>
+                <action android:name="android.intent.action.BOOT_COMPLETED" />
+                <action android:name="android.intent.action.MY_PACKAGE_REPLACED" />
+            </intent-filter>
+        </receiver>
+
+        <!-- Entry point for EV Trigger Flows shortcuts (Samsung Routines), widgets, NFC tags and other apps.
+             The trust level comes from EV Trigger Flows's token only; there is deliberately no BROWSABLE filter,
+             so web links can't trigger commands. -->
+        <activity
+            android:name=".automation.RunActionActivity"
+            android:exported="true"
+            android:excludeFromRecents="true"
+            android:taskAffinity=""
+            android:theme="@style/Theme.Evtf.Transparent">
+            <intent-filter>
+                <action android:name="de.juliandigitalproducts.evtriggerflows.action.RUN" />
+                <category android:name="android.intent.category.DEFAULT" />
+            </intent-filter>
+            <intent-filter>
+                <action android:name="android.nfc.action.NDEF_DISCOVERED" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <data android:scheme="evtf" android:host="run" />
+            </intent-filter>
+        </activity>
+
+        <activity
+            android:name=".automation.ConfirmActionActivity"
+            android:exported="false"
+            android:excludeFromRecents="true"
+            android:taskAffinity=""
+            android:theme="@style/Theme.Evtf.Transparent" />
+
+        <activity
+            android:name=".shortcut.CreateShortcutActivity"
+            android:exported="true"
+            android:label="@string/create_shortcut_title"
+            android:theme="@style/Theme.Evtf">
+            <intent-filter>
+                <action android:name="android.intent.action.CREATE_SHORTCUT" />
+                <category android:name="android.intent.category.DEFAULT" />
+            </intent-filter>
+        </activity>
+
+        <activity
+            android:name=".nfc.NfcWriteActivity"
+            android:exported="false"
+            android:label="@string/settings_nfc"
+            android:theme="@style/Theme.Evtf" />
+
+        <service
+            android:name=".nfc.TeslaKeyCardService"
+            android:enabled="false"
+            android:exported="true"
+            android:permission="android.permission.BIND_NFC_SERVICE">
+            <intent-filter>
+                <action android:name="android.nfc.cardemulation.action.HOST_APDU_SERVICE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.nfc.cardemulation.host_apdu_service"
+                android:resource="@xml/tesla_keycard_apdu" />
+        </service>
+
+        <!-- Exported without a permission on purpose: Tasker, MacroDroid & co. must reach it. Every action needs its
+             own HMAC token (EvtfStore.resolveSource); invalid calls are dropped and reported at most once a minute. -->
+        <receiver
+            android:name=".automation.AutomationReceiver"
+            android:exported="true"
+            tools:ignore="ExportedReceiver">
+            <intent-filter>
+                <action android:name="de.juliandigitalproducts.evtriggerflows.action.RUN" />
+                <action android:name="de.juliandigitalproducts.evtriggerflows.action.SET_ACTIVE" />
+            </intent-filter>
+        </receiver>
+
+        <receiver
+            android:name=".widget.StatusWidgetReceiver"
+            android:exported="false"
+            android:label="@string/widget_status">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_status_info" />
+        </receiver>
+
+        <receiver
+            android:name=".widget.CarFinderWidgetReceiver"
+            android:exported="false"
+            android:label="@string/finder_widget_label">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_finder_info" />
+        </receiver>
+
+        <receiver
+            android:name=".widget.ActionsWidgetReceiver"
+            android:exported="false"
+            android:label="@string/widget_actions">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_actions_info" />
+        </receiver>
+
+        <service
+            android:name=".wear.PhoneWearListener"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="com.google.android.gms.wearable.MESSAGE_RECEIVED" />
+                <data android:scheme="wear" android:host="*" android:pathPrefix="/evtf" />
+            </intent-filter>
+        </service>
+    </application>
+</manifest>
