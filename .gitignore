@@ -1,0 +1,18 @@
+*.iml
+.gradle
+/local.properties
+/.idea
+.DS_Store
+/build
+**/build/
+build/
+/captures
+.externalNativeBuild
+.cxx
+local.properties
+*.keystore
+
+# Signing keys and their passwords never belong in the repository (code review A4).
+*.jks
+*keystore.properties
+.kotlin/

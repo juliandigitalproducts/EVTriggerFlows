@@ -1,0 +1,10 @@
+# Erwartete Dateien jedes öffentlichen Releases (eine Zeile je Datei, <ver> = Version X.Y.Z). Fehlt eine, gibt es kein
+# Release (weder Forgejo noch GitHub). SHA256SUMS.txt und SHA256SUMS.txt.minisig erzeugt release-dateien.sh signieren
+# selbst. Die Play-Store-AABs ("privat:" = nicht Pflicht fürs öffentliche Release; gehen nur ins private Repo
+# jdaniels/PlayStore-Builds) gehören nie in ein öffentliches Release.
+EVTriggerFlows-Phone-arm64-v8a-<ver>.apk
+EVTriggerFlows-Phone-armeabi-v7a-<ver>.apk
+EVTriggerFlows-Wear-arm64-v8a-<ver>.apk
+EVTriggerFlows-Wear-armeabi-v7a-<ver>.apk
+privat: EVTriggerFlows-Phone-PlayStore-<ver>.aab
+privat: EVTriggerFlows-Wear-PlayStore-<ver>.aab

@@ -1,0 +1,1 @@
+EV Trigger Flows 0.1.8: Fahrzeugbefehle direkt per Bluetooth – über Widgets, Verknüpfungen, Samsung Routinen, Tasker, NFC-Tags und Wear OS, mit eigenem Token je Aktion. Dazu Live-Status, Auto finden, Entriegeln beim Herangehen, Handy und Uhr als NFC-Schlüsselkarte, mehrere Fahrzeuge und ein Demo-Modus ohne Auto.

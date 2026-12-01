@@ -1,0 +1,7 @@
+{
+  "uniqueId": "(androidx\\.concurrent:concurrent-futures-ktx|org\\.jetbrains\\.kotlinx:kotlinx-coroutines-.*)::regex",
+  "licenses": [
+    "Apache-2.0",
+    "kotlinx-coroutines-NOTICE"
+  ]
+}

@@ -1,0 +1,35 @@
+EV Trigger Flows
+
+Required Notice: Copyright (C) 2026 Julian Digital Products
+Licensed under the PolyForm Noncommercial License 1.0.0 — see LICENSE
+(https://polyformproject.org/licenses/noncommercial/1.0.0). The source code is publicly
+viewable. Commercial use requires a separate written license from Julian Digital Products.
+Versions up to and including v1.0.6 were released under the earlier EV Trigger Flows
+License (Source-Available, Non-Commercial).
+
+The license does not grant any rights to use the names "EV Trigger Flows" and
+"Julian Digital Products", or the logos, icons and other brand features of EV Trigger
+Flows. See "Trademarks" in README.md.
+
+This product is not affiliated with, endorsed by, or sponsored by Tesla, Inc.
+"Tesla", "Model 3", "Model Y", "Model S", "Model X", "Cybertruck" and related marks
+are trademarks of Tesla, Inc. They are used here only to describe interoperability.
+Tesla ist eine Marke der Tesla, Inc.; keine Verbindung zu Tesla, Inc.
+
+The Bluetooth® word mark is a registered trademark of Bluetooth SIG, Inc. It is
+used here only to describe the wireless technology the app uses.
+
+The BLE features (direct Bluetooth Low Energy vehicle control) follow the publicly
+documented Tesla vehicle command protocol:
+  https://github.com/teslamotors/vehicle-command  (Apache License 2.0)
+Any Protocol Buffer definitions or protocol details derived from that project
+remain under the Apache License 2.0.
+
+Third-party software shipped with EV Trigger Flows, including open-source components and the
+proprietary Google Play services library (Android SDK / Google Play services
+terms), is listed with versions and licenses in THIRD_PARTY_NOTICES.md.
+The copyright notice required by the BSD 3-Clause license of the bundled Protocol
+Buffers runtime (Copyright 2008 Google Inc.) and the NOTICE of kotlinx.coroutines
+(Copyright 2016-2024 JetBrains s.r.o and contributors) are reproduced in full
+under "Required notices" in THIRD_PARTY_NOTICES.md and in the app's license list.
+The teslamotors/vehicle-command attribution above stays in this NOTICE as well.

@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="Theme.Evtf" parent="android:Theme.Material.Light.NoActionBar">
+        <item name="android:windowBackground">#F4F6F9</item>
+    </style>
+    <style name="Theme.Evtf.Starting" parent="Theme.SplashScreen">
+        <item name="windowSplashScreenBackground">#01040F</item>
+        <item name="windowSplashScreenAnimatedIcon">@mipmap/ic_launcher</item>
+        <item name="postSplashScreenTheme">@style/Theme.Evtf</item>
+    </style>
+    <style name="Theme.Evtf.Transparent" parent="android:Theme.Translucent.NoTitleBar" />
+</resources>

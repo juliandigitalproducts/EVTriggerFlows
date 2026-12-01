@@ -1,0 +1,6 @@
+{
+  "hash": "kotlinx-coroutines-NOTICE",
+  "name": "NOTICE (kotlinx.coroutines, Apache License 2.0 section 4(d))",
+  "url": "https://github.com/Kotlin/kotlinx.coroutines",
+  "content": "\n=========================================================================\n==  NOTICE file corresponding to the section 4 d of                    ==\n==  the Apache License, Version 2.0,                                   ==\n==  in this case for the kotlinx.coroutines library.                   ==\n=========================================================================\n\nkotlinx.coroutines library.\nCopyright 2016-2024 JetBrains s.r.o and contributors\n"
+}
