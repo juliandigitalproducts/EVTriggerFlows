@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.1.9
+
+- Uhr: Die Kachel zeigt jetzt das App-Symbol, und in der Kachel-Auswahl erscheint eine echte Vorschau der Kachel
+  (Deutsch und Englisch).
+
 ## 0.1.8
 
 Ältere Versionen wurden aus Kompatibilitätsgründen entfernt. Bitte diese Version neu installieren, falls sich die alte

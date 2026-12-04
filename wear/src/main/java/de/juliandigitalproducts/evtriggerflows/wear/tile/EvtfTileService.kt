@@ -2,9 +2,12 @@ package de.juliandigitalproducts.evtriggerflows.wear.tile
 
 import androidx.concurrent.futures.CallbackToFutureAdapter
 import androidx.wear.protolayout.ActionBuilders
+import androidx.wear.protolayout.DimensionBuilders.dp
 import androidx.wear.protolayout.DeviceParametersBuilders.DeviceParameters
 import androidx.wear.protolayout.LayoutElementBuilders
 import androidx.wear.protolayout.ModifiersBuilders.Clickable
+import androidx.wear.protolayout.ResourceBuilders.AndroidImageResourceByResId
+import androidx.wear.protolayout.ResourceBuilders.ImageResource
 import androidx.wear.protolayout.ResourceBuilders.Resources
 import androidx.wear.protolayout.TimelineBuilders.Timeline
 import androidx.wear.protolayout.material.Chip
@@ -21,7 +24,9 @@ import com.google.common.util.concurrent.ListenableFuture
 import de.juliandigitalproducts.evtriggerflows.core.EvtfAction
 import de.juliandigitalproducts.evtriggerflows.wear.R
 
-private const val RESOURCES_VERSION = "1"
+// Bump whenever the images below change, so the watch reloads them.
+private const val RESOURCES_VERSION = "2"
+private const val ICON_ID = "evtf_mark"
 
 class EvtfTileService : TileService() {
 
@@ -42,7 +47,17 @@ class EvtfTileService : TileService() {
   override fun onTileResourcesRequest(
     requestParams: RequestBuilders.ResourcesRequest,
   ): ListenableFuture<Resources> {
-    val resources = Resources.Builder().setVersion(RESOURCES_VERSION).build()
+    val resources = Resources.Builder()
+      .setVersion(RESOURCES_VERSION)
+      .addIdToImageMapping(
+        ICON_ID,
+        ImageResource.Builder()
+          .setAndroidResourceByResId(
+            AndroidImageResourceByResId.Builder().setResourceId(R.drawable.ic_evtf_mark).build(),
+          )
+          .build(),
+      )
+      .build()
     return CallbackToFutureAdapter.getFuture { completer ->
       completer.set(resources)
       "EvtfTileResources"
@@ -71,9 +86,19 @@ class EvtfTileService : TileService() {
       .setChipColors(ChipColors.primaryChipColors(Colors.DEFAULT))
       .build()
 
+  // Layout (also drawn by tools/tile-preview.py for the tile picker preview, keep both in step):
+  // app icon at the top, the app name below it, one chip that opens the watch app.
   private fun layout(device: DeviceParameters): LayoutElementBuilders.LayoutElement =
     PrimaryLayout.Builder(device)
+      .setResponsiveContentInsetEnabled(true)
       .setPrimaryLabelTextContent(
+        LayoutElementBuilders.Image.Builder()
+          .setResourceId(ICON_ID)
+          .setWidth(dp(24f))
+          .setHeight(dp(24f))
+          .build(),
+      )
+      .setSecondaryLabelTextContent(
         Text.Builder(this, getString(R.string.app_name))
           .setTypography(Typography.TYPOGRAPHY_TITLE3)
           .setColor(androidx.wear.protolayout.ColorBuilders.argb(0xFFFFFFFF.toInt()))
