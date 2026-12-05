@@ -457,7 +457,9 @@ private fun Tile(
           maxLines = 2,
           overflow = TextOverflow.Ellipsis,
           textAlign = TextAlign.Center,
-          modifier = Modifier.padding(horizontal = size * .14f).padding(top = 2.dp),
+          // Long German words ("Verriegeln") broke mid-word without a hyphen; less side padding plus hyphenation.
+          style = androidx.compose.ui.text.TextStyle(hyphens = androidx.compose.ui.text.style.Hyphens.Auto),
+          modifier = Modifier.padding(horizontal = size * .08f).padding(top = 2.dp),
         )
       }
     }

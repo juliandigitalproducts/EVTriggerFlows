@@ -57,6 +57,12 @@ android {
     buildConfigField("boolean", "PLAY_STORE", playBuild.toString())
   }
 
+  // Google Play build: drops ACCESS_BACKGROUND_LOCATION and the proximity boot receiver (src/play/AndroidManifest.xml).
+  if (playBuild) {
+    sourceSets.getByName("debug").manifest.srcFile("src/play/AndroidManifest.xml")
+    sourceSets.getByName("release").manifest.srcFile("src/play/AndroidManifest.xml")
+  }
+
   val releaseStoreFile = System.getenv("EVTF_KEYSTORE_FILE")
 
   // Release builds are signed only with the real key (CI secrets). Without it the APK stays unsigned —

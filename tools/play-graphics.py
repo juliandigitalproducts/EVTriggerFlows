@@ -125,6 +125,28 @@ PHONE = [
      'Automatisieren', 'Samsung Routinen, Tasker, Widgets, Verknüpfungen und NFC-Tags'),
 ]
 
+def square_icon(path):
+    """Play store icon: a full 512x512 square without alpha (Play rounds the corners itself). The logo has transparent
+    rounded corners; fill them with the colour of the nearest opaque pixel towards the centre."""
+    im = Image.open(LOGO).convert('RGBA').resize((512, 512), Image.LANCZOS)
+    w, h = im.size
+    src = im.load()
+    bg = Image.new('RGBA', (w, h))
+    px = bg.load()
+    for y in range(h):
+        for x in range(w):
+            if src[x, y][3] == 255:
+                px[x, y] = src[x, y]
+                continue
+            t = 0.0
+            while True:
+                t += 0.01
+                xx, yy = int(x + (w / 2 - x) * t), int(y + (h / 2 - y) * t)
+                if src[xx, yy][3] == 255:
+                    px[x, y] = src[xx, yy][:3] + (255,)
+                    break
+    Image.alpha_composite(bg, im).convert('RGB').save(path, optimize=True)
+
 def ensure(path):
     os.makedirs(path, exist_ok=True)
     for f in glob.glob(os.path.join(path, '*.png')):
@@ -134,7 +156,7 @@ def ensure(path):
 for lang in ['en-US', 'de-DE']:
     base = os.path.join(out, lang, 'images')
     os.makedirs(base, exist_ok=True)
-    Image.open(LOGO).convert('RGBA').resize((512, 512), Image.LANCZOS).save(os.path.join(base, 'icon.png'), optimize=True)
+    square_icon(os.path.join(base, 'icon.png'))
     feature_graphic(lang, os.path.join(base, 'featureGraphic.png'))
     if phone == '-' and round_dir == '-':
         print('wrote icon and feature graphic', base)
