@@ -645,6 +645,7 @@
     <string name="vehicle_delete_confirm">Do you really want to delete %1$s? Any paired key status and cached data for this vehicle will be removed.</string>
     <string name="proximity_background_location">Location is not allowed \"all the time\": while EV Trigger Flows runs in the background (e.g. after a restart) Android hides the car and proximity unlock does not react.</string>
     <string name="proximity_background_location_allow">Allow location all the time</string>
+    <string name="proximity_play_foreground_only">In the Google Play version, unlock when walking up only reacts while EV Trigger Flows is open.</string>
     <string name="seat_level_off">Off</string>
     <string name="seat_level_cd">%1$s: %2$s</string>
     <string name="favorites_title_switch">Switch vehicle, current: %1$s</string>

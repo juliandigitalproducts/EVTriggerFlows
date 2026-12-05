@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.1.10
+
+- Google Play: EV Trigger Flows kommt in den Play Store, als Einmalkauf für Handy und Uhr zusammen. Die APK von
+  evtriggerflows.de bleibt kostenlos.
+- Google Play: In der Play-Version reagiert „Bei Annäherung entriegeln“ nur, solange die App geöffnet ist. Die APK
+  kann das weiterhin auch im Hintergrund.
+- Uhr: Lange Namen wie „Verriegeln“ passen jetzt in die Kacheln des Rasters, und die Vorschau in der Kachel-Auswahl
+  zeigt die echte Kachel.
+
 ## 0.1.9
 
 - Uhr: Die Kachel zeigt jetzt das App-Symbol, und in der Kachel-Auswahl erscheint eine echte Vorschau der Kachel

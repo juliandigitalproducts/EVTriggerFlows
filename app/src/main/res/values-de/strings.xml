@@ -643,6 +643,7 @@
     <string name="vehicle_delete_confirm">Möchtest du %1$s wirklich löschen? Der Kopplungsstatus und gespeicherte Daten für dieses Fahrzeug werden entfernt.</string>
     <string name="proximity_background_location">Standort ist nicht „immer“ erlaubt: Läuft EV Trigger Flows im Hintergrund (z. B. nach einem Neustart), versteckt Android das Auto und die Annäherung reagiert nicht.</string>
     <string name="proximity_background_location_allow">Standort immer erlauben</string>
+    <string name="proximity_play_foreground_only">In der Version aus dem Google Play Store reagiert „Bei Annäherung entriegeln“ nur, solange EV Trigger Flows geöffnet ist.</string>
     <string name="seat_level_off">Aus</string>
     <string name="seat_level_cd">%1$s: %2$s</string>
     <string name="favorites_title_switch">Fahrzeug wechseln, aktuell: %1$s</string>

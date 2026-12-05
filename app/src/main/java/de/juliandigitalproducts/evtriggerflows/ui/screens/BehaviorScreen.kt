@@ -261,7 +261,10 @@ fun BehaviorScreen(vm: EvtfViewModel, state: EvtfUiState, onBack: () -> Unit, on
         }
         Text(stringResource(R.string.settings_proximity_hint), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
         // Without "Allow all the time" Android hides the car while EV Trigger Flows runs in the background (e.g. after a restart).
-        if (!backgroundLocation) {
+        // Google Play build: no background location at all (Play policy), so say plainly that it only works while open.
+        if (de.juliandigitalproducts.evtriggerflows.BuildConfig.PLAY_STORE) {
+          Text(stringResource(R.string.proximity_play_foreground_only), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+        } else if (!backgroundLocation) {
           Text(stringResource(R.string.proximity_background_location), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.error)
           androidx.compose.material3.OutlinedButton(onClick = {
             backgroundLauncher.launch(android.Manifest.permission.ACCESS_BACKGROUND_LOCATION)

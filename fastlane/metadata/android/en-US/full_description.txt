@@ -1,35 +1,40 @@
 EV Trigger Flows turns your phone and Wear OS watch into a fast remote and automation hub for your Tesla vehicle: one tap, a widget, a routine or an NFC tag, and the car does what you want.
 
-EV Trigger Flows is an independent app for Tesla vehicles. It is not affiliated with, endorsed or sponsored by Tesla, Inc. "Tesla" is a trademark of Tesla, Inc.
+EV Trigger Flows is an independent app for Tesla vehicles. It is not affiliated with, endorsed or sponsored by Tesla, Inc. Tesla, Model 3, Model Y, Model S, Model X, Cybertruck and Roadster are trademarks of Tesla, Inc. Bluetooth® is a trademark of Bluetooth SIG, Inc.
 
 <b>No cloud, no account, no tracking</b>
 • EV Trigger Flows talks directly to the car over Bluetooth Low Energy, using Tesla's publicly documented vehicle-command protocol.
-• No Tesla login, no Fleet API, no servers. Nothing keeps polling the car over the internet.
+• No Tesla login, no Fleet API, no servers. The app has no internet access.
 • EV Trigger Flows collects no data. Everything stays on your device.
 
 <b>Direct control over Bluetooth</b>
 • Lock and unlock, driver and passenger door, frunk and trunk, vent or close the windows
-• Climate on/off, temperature per side, defrost, climate keeper (keep, dog, camp), overheat protection
+• Climate on/off, temperature per side, defrost, climate keeper, dog and camp mode, overheat protection, bioweapon defense mode
 • Seat heating per seat, ventilated front seats, steering wheel heater
 • Charging: start/stop, charge limit, amps, charge port
-• Media and volume, sentry mode, honk, flash lights, wake up
-• Unlock when walking up to the car (optional)
+• Media and volume, sentry mode, honk, flash lights, wake up, keyless driving
+• Unlock when walking up to the car (optional, while the app is open)
 
 <b>Live status</b>
 • Battery, range, inside and outside temperature, lock state, doors and windows
 • Charging power in kW, time to full, energy added, charge limit
 • Battery saver mode by default: EV Trigger Flows only reads the status when you ask. Automatic reads never wake the car.
+• Find my car: direction and distance to where your phone was last at the car
+• Several vehicles, quick to switch
 
 <b>Made for automation</b>
 • Home-screen widgets for status, actions and finding the car
-• App shortcuts and Samsung Routines, Tasker and broadcast intents
+• App shortcuts and Samsung Routines, Tasker and broadcast intents, with a token per action
 • NFC tags: tap to run an action
-• Phone as a key card (NFC card emulation, where supported)
-• Navigate home, to work or to any address with Google Maps or Waze, open the Tesla app
+• Navigate home, to work or to any address with Google Maps or Waze, share a destination, open the Tesla app
 
 <b>Wear OS</b>
-• Tile grid with your favourite actions, a status page, tiles and complications
+• Tile grid with your favourite actions, a status page, a tile and watch face complications
 • Relays through the phone, or controls the car directly over Bluetooth once the watch is paired
+• The watch app needs the phone app.
+
+<b>Phone and watch as a key card (experimental)</b>
+Where NFC card emulation is supported, your phone or watch can answer the car's card reader like a key card. Off by default. This feature relies on behaviour that is not officially documented and may change with vehicle updates.
 
 <b>Design</b>
 • Neon or Material design, each in light and dark
@@ -38,13 +43,13 @@ EV Trigger Flows is an independent app for Tesla vehicles. It is not affiliated 
 • Tablet layout with the car on the left and the tiles on the right
 
 <b>Try it without a car</b>
-Settings → Demo mode shows a made-up, connected Model Y. Every button works, nothing is sent.
+Settings → Behavior & connections → Demo mode shows a made-up, connected demo car. Every button works, nothing is sent.
 
 <b>Security</b>
-EV Trigger Flows's vehicle key is created in the Android Keystore and never leaves the device. Every request from widgets, routines, NFC tags or other apps is checked by one policy before it runs. Critical actions can require confirmation.
+The vehicle key of EV Trigger Flows is created in the Android Keystore and never leaves the device. Every request from widgets, routines, NFC tags or other apps is checked by one policy before it runs. Critical actions can require confirmation.
 
 <b>Good to know</b>
 • Pairing needs your key card and a confirmation in the car.
 • Some functions depend on the vehicle and don't work on every model.
-• EV Trigger Flows is free, without ads and without in-app purchases.
+• One-time purchase: no ads, no subscription, no in-app purchases. The watch app is included.
 • Source code: github.com/juliandigitalproducts/EVTriggerFlows

@@ -9,10 +9,10 @@ Alles, was du für EV Trigger Flows in der Play Console ausfüllst, Schritt für
 | Paketname | **`de.juliandigitalproducts.evtriggerflows`** (Handy und Uhr) |
 | Standardsprache | Deutsch (de-DE), dazu Englisch (en-US) |
 | Kategorie | App → **Autos & Fahrzeuge** |
-| Preis | Kostenlos, alle Länder |
+| Preis | Einmalkauf 4,99 € netto (5,99 € in DE/AT), Handy und Uhr in einem Eintrag. Die APK von evtriggerflows.de bleibt kostenlos. |
 | Kontakt-E-Mail | juliandigitalproducts+kontakt@gmail.com |
 | Website | https://juliandigitalproducts.de/evtriggerflows/ |
-| Datenschutzerklärung | https://juliandigitalproducts.de/datenschutzerklaerung/ |
+| Datenschutzerklärung | https://evtriggerflows.de/datenschutzerklaerung/ |
 | Bundles | Nur im privaten Forgejo-Repo `jdaniels/PlayStore-Builds`, Release `EVTriggerFlows-X.Y.Z`: `EVTriggerFlows-Phone-PlayStore-X.Y.Z.aab` und `EVTriggerFlows-Wear-PlayStore-X.Y.Z.aab` (nie in öffentlichen Releases) |
 
 ## 1. Was CI für Play baut
@@ -102,7 +102,7 @@ Tesla, Inc., and neither the app name, icon nor graphics use Tesla's name or log
 
 ### Datenschutzerklärung
 ```
-https://juliandigitalproducts.de/datenschutzerklaerung/
+https://evtriggerflows.de/datenschutzerklaerung/
 ```
 
 ### Werbung
@@ -113,7 +113,7 @@ Wähle **„Alle oder einige Funktionen sind eingeschränkt“** und lege eine A
 
 ```
 No account or login is needed. The real functions need the user's own car over Bluetooth, so for review
-please use the built-in demo mode: open EV Trigger Flows → Settings → Demo mode (turn it on). The Vehicle tab then
+please use the built-in demo mode: open EV Trigger Flows → Settings → Behavior & connections → Demo mode (turn it on). The Vehicle tab then
 shows a connected demo car (50 %, charging at 22 kW). Every button works and changes the demo car's
 state; nothing is sent over Bluetooth. The Wear OS app shows the demo car's status and runs its actions on it while the
 phone app is in demo mode (pull down on the Vehicle tab once to send the demo status to the watch).
@@ -158,20 +158,19 @@ Für Vordergrund-Standort, Bluetooth, NFC, Overlay, Boot und Benachrichtigungen 
 (z. B. bei der Prüfung oder per E-Mail). Pflicht sind die Erklärung zum **Vordergrunddienst** und die
 Erklärung zum **Standort im Hintergrund** (siehe unten).
 
-#### Standort im Hintergrund (Pflicht)
-- Das Handy-Manifest enthält `ACCESS_BACKGROUND_LOCATION` (nur für „Entriegeln beim Herangehen“: Android meldet die
-  BLE-Werbung des Autos im Hintergrund nur mit „Immer erlauben“). Play verlangt dafür unter
-  *App-Inhalte → Berechtigungen zur Standortermittlung* eine eigene Erklärung mit Kernfunktion, Begründung und
-  einem kurzen Video, das die Abfrage in der App zeigt (Einstellungen → „Verhalten, Status, Bluetooth & NFC“ → „Bei Annäherung
-  entriegeln“ → „Standort immer erlauben“).
-- Ohne genehmigte Erklärung lehnt Play das Bundle ab. Alternative: die Berechtigung für den Play-Build entfernen und
-  „Entriegeln beim Herangehen“ dort nur im Vordergrund anbieten.
+#### Standort im Hintergrund (entfällt im Play-Build)
+- Seit 0.1.10 entfernt der Play-Build (`-PevtfPlay`, jedes AAB der CI) `ACCESS_BACKGROUND_LOCATION` und den
+  Boot-Empfänger von „Entriegeln beim Herangehen“ (`app/src/play/AndroidManifest.xml`). In der Play-Version reagiert
+  die Funktion nur, solange die App geöffnet ist; die App sagt das in den Einstellungen. Die APKs behalten beides.
+- Damit verlangt Play keine Erklärung mit Video mehr. Bleibt in der Konsole nur der Vordergrund-Standort, reicht
+  der Text aus „Standort (nur Vordergrund)“ unten.
+- Solange noch ein Bundle mit der Berechtigung (0.1.9) in einem Track liegt, zeigt die Konsole die Erklärung weiter
+  an. Sie verschwindet, wenn 0.1.10 in allen Tracks 0.1.9 ersetzt.
 
 #### Vordergrunddienst-Berechtigungen (Pflicht)
 - Typ: **Verbundenes Gerät** (`FOREGROUND_SERVICE_CONNECTED_DEVICE`).
-- Aufgaben, die du auswählst:
-  - „Kommunikation mit einem verbundenen Gerät (Bluetooth)“
-  - falls angeboten: „Andere“ mit dem Text unten
+- Aufgabe, die du auswählst (Stand Dezember 2026): **„Autoschlüssel“**. Darunter verlangt die Konsole nur einen
+  Videolink (nicht gelistetes YouTube-Video). Die Texte unten brauchst du, wenn Google nachfragt.
 
 Beschreibung:
 ```
