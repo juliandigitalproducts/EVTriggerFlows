@@ -215,7 +215,7 @@ fun Car3DScreen(vm: EvtfViewModel, state: EvtfUiState, onBack: () -> Unit) {
   val shape = CarModel.shape(state.selected?.body ?: BodyStyle.MODEL_3)
   var sheet by remember { mutableStateOf<Pair<Boolean, CarHotspot?>?>(null) }
   val known = snapshot != null && snapshot.updatedAt > 0
-  val status = CarStatus(snapshot?.charging == true, snapshot?.climateOn == true, snapshot?.sentry == true, if (known) snapshot?.batteryPercent else null, seatHeat = listOfNotNull(snapshot?.seatHeatFrontLeft, snapshot?.seatHeatFrontRight, snapshot?.seatHeatRearLeft, snapshot?.seatHeatRearCenter, snapshot?.seatHeatRearRight).any { it > 0 })
+  val status = CarStatus(snapshot?.charging == true, snapshot?.climateOn == true, snapshot?.sentry == true, if (known) snapshot.batteryPercent else null, seatHeat = listOfNotNull(snapshot?.seatHeatFrontLeft, snapshot?.seatHeatFrontRight, snapshot?.seatHeatRearLeft, snapshot?.seatHeatRearCenter, snapshot?.seatHeatRearRight).any { it > 0 })
   val palette = EvtfColors.current
   val material = palette.material
   // Neon: dark or light showroom; Material: the app's surface. Both follow the light / dark theme.
@@ -260,7 +260,7 @@ fun Car3DScreen(vm: EvtfViewModel, state: EvtfUiState, onBack: () -> Unit) {
         if (threeD) drawNeonCar(shape, camera, yaw, fx, status, now, look.style)
         else drawFlatCar(shape, camera, fx, status, now, look.flat)
         if (known) {
-          drawBatteryRing(Offset(size.width / 2f, size.height * .86f), size.minDimension * .07f, snapshot?.batteryPercent, status.charging, now, !material && dark, accent, width = 8f, material = material, chargeLimit = snapshot?.chargeLimit)
+          drawBatteryRing(Offset(size.width / 2f, size.height * .86f), size.minDimension * .07f, snapshot.batteryPercent, status.charging, now, !material && dark, accent, width = 8f, material = material, chargeLimit = snapshot.chargeLimit)
         }
       }
 
@@ -306,7 +306,7 @@ fun Car3DScreen(vm: EvtfViewModel, state: EvtfUiState, onBack: () -> Unit) {
         IconButton(onClick = onBack) { Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = stringResource(R.string.back), tint = fg) }
         Column(Modifier.weight(1f)) {
           Text(state.selected?.name ?: stringResource(R.string.tab_vehicle), color = fg, style = MaterialTheme.typography.titleLarge)
-          if (known && snapshot != null) {
+          if (known) {
             val charge = if (snapshot.charging) {
               listOfNotNull(
                 "⚡ ${snapshot.chargingPowerKw} kW".takeIf { snapshot.chargingPowerKw > 0 } ?: "⚡",

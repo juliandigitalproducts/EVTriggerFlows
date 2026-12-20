@@ -480,7 +480,7 @@ fun DrawScope.drawNeonCar(
   headLines.forEach { polyline(it, style.white, width = style.lineWidth * 1.3f, alpha = breathe) }
   tailLines.forEach { polyline(it, style.red, width = style.lineWidth * 1.3f, alpha = (.75f + .25f * breathe) + .1f * lightBoost) }
   if (wakeLight != null) {
-    val fade = 1f - (((wakeP ?: 1f) - .5f) / .5f).coerceIn(0f, 1f)
+    val fade = 1f - ((wakeP - .5f) / .5f).coerceIn(0f, 1f)
     headLines.forEach { polyline(it.take((it.size * wakeLight).toInt().coerceAtLeast(2)), style.white, width = style.lineWidth * 2.4f, alpha = fade) }
     tailLines.forEach { tail ->
       val mid = tail.size / 2

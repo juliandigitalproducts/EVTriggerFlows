@@ -42,8 +42,10 @@ class CreateShortcutActivity : ComponentActivity() {
   override fun onCreate(savedInstanceState: Bundle?) {
     super.onCreate(savedInstanceState)
     setResult(Activity.RESULT_CANCELED)
-    // The shortcut (with EV Trigger Flows's token) goes to the calling app: show the user who that is.
-    val caller = callingActivity?.packageName?.let { pkg ->
+    // The shortcut (with its own grant token) goes to the calling app: show the user who that is, by package name
+    // too – the label alone can be faked (code review E1).
+    val callerPackage = callingActivity?.packageName
+    val caller = callerPackage?.let { pkg ->
       runCatching { packageManager.getApplicationLabel(packageManager.getApplicationInfo(pkg, 0)).toString() }.getOrDefault(pkg)
     }
     val actions = EvtfAction.entries.filter { it.enabled }
@@ -54,6 +56,7 @@ class CreateShortcutActivity : ComponentActivity() {
     setContent {
       EvtfAppTheme {
         var valueAction by remember { mutableStateOf<EvtfAction?>(null) }
+        var confirm by remember { mutableStateOf<Pair<String, String?>?>(null) }
         Surface(Modifier.fillMaxSize()) {
           Column(Modifier.systemBarsPadding().padding(16.dp)) {
             Text(stringResource(R.string.create_shortcut_title), style = MaterialTheme.typography.titleLarge)
@@ -87,7 +90,7 @@ class CreateShortcutActivity : ComponentActivity() {
                   },
                   colors = androidx.compose.material3.ListItemDefaults.colors(containerColor = androidx.compose.ui.graphics.Color.Transparent),
                   modifier = Modifier.clickable {
-                    if (action != null && action.needsValue) valueAction = action else finishWith(id, null)
+                    if (action != null && action.needsValue) valueAction = action else confirm = id to null
                   },
                 )
               }
@@ -97,17 +100,41 @@ class CreateShortcutActivity : ComponentActivity() {
         valueAction?.let { action ->
           ValueInputDialog(
             action = action,
-            onConfirm = { v -> valueAction = null; finishWith(action.id, v) },
+            onConfirm = { v -> valueAction = null; confirm = action.id to v },
             onDismiss = { valueAction = null },
+          )
+        }
+        confirm?.let { (id, value) ->
+          androidx.compose.material3.AlertDialog(
+            onDismissRequest = { confirm = null },
+            title = { Text(stringResource(R.string.create_shortcut_confirm_title)) },
+            text = {
+              Text(
+                stringResource(
+                  R.string.create_shortcut_confirm_text,
+                  caller ?: stringResource(R.string.create_shortcut_unknown_app),
+                  callerPackage ?: "?",
+                  ShortcutSync.label(this@CreateShortcutActivity, id, value),
+                ),
+              )
+            },
+            confirmButton = {
+              androidx.compose.material3.TextButton(onClick = { confirm = null; finishWith(id, value, callerPackage) }) {
+                Text(stringResource(R.string.create_shortcut_allow))
+              }
+            },
+            dismissButton = {
+              androidx.compose.material3.TextButton(onClick = { confirm = null }) { Text(stringResource(R.string.cancel)) }
+            },
           )
         }
       }
     }
   }
 
-  private fun finishWith(actionId: String, value: String?) {
+  private fun finishWith(actionId: String, value: String?, callerPackage: String?) {
     lifecycleScope.launch {
-      val info = ShortcutSync.forCreateShortcut(this@CreateShortcutActivity, actionId, value)
+      val info = ShortcutSync.forCreateShortcut(this@CreateShortcutActivity, actionId, value, callerPackage)
       setResult(Activity.RESULT_OK, ShortcutManagerCompat.createShortcutResultIntent(this@CreateShortcutActivity, info))
       finish()
     }

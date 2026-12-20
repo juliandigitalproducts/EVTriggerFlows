@@ -1,5 +1,6 @@
 package de.juliandigitalproducts.evtriggerflows.automation
 
+import android.os.Build
 import android.Manifest
 import android.app.NotificationChannel
 import android.app.NotificationManager
@@ -40,7 +41,8 @@ object Notifier {
   }
 
   fun canNotify(context: Context): Boolean =
-    ContextCompat.checkSelfPermission(context, Manifest.permission.POST_NOTIFICATIONS) == PackageManager.PERMISSION_GRANTED &&
+    (Build.VERSION.SDK_INT < Build.VERSION_CODES.TIRAMISU ||
+      ContextCompat.checkSelfPermission(context, Manifest.permission.POST_NOTIFICATIONS) == PackageManager.PERMISSION_GRANTED) &&
       NotificationManagerCompat.from(context).areNotificationsEnabled()
 
   /** Result of a background command. Successes vanish after a few seconds. */

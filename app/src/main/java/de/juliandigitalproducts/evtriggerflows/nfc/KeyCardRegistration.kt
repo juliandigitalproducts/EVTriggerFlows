@@ -8,6 +8,7 @@ import android.nfc.NfcAdapter
 import android.nfc.cardemulation.CardEmulation
 import android.os.Handler
 import android.os.Looper
+import de.juliandigitalproducts.evtriggerflows.core.runBestEffort
 import java.lang.ref.WeakReference
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
@@ -15,7 +16,7 @@ import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.launch
-import de.juliandigitalproducts.evtriggerflows.core.DeepLinks
+import de.juliandigitalproducts.evtriggerflows.action.DeepLinks
 import de.juliandigitalproducts.evtriggerflows.data.EvtfStore
 
 /**
@@ -67,7 +68,7 @@ object KeyCardRegistration {
 
   private fun updatePreferred(activity: Activity) {
     val emulation = cardEmulation(activity) ?: return
-    runCatching {
+    runBestEffort("select NFC service") {
       if (foreground && keyCardOn) emulation.setPreferredService(activity, component(activity))
       else emulation.unsetPreferredService(activity)
     }
@@ -86,7 +87,7 @@ object KeyCardRegistration {
     else PackageManager.COMPONENT_ENABLED_STATE_DISABLED
     val component = component(context)
     if (runCatching { pm.getComponentEnabledSetting(component) }.getOrNull() == wanted) return
-    runCatching { pm.setComponentEnabledSetting(component, wanted, PackageManager.DONT_KILL_APP) }
+    runBestEffort("toggle key card") { pm.setComponentEnabledSetting(component, wanted, PackageManager.DONT_KILL_APP) }
   }
 
   private fun component(context: Context) = ComponentName(context, TeslaKeyCardService::class.java)

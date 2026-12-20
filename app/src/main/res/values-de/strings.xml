@@ -84,7 +84,7 @@
     <string name="about_privacy">Datenschutzerklärung</string>
     <string name="about_website">Website</string>
     <string name="about_notices">Hinweise (NOTICE)</string>
-    <string name="github_soon">GitHub (bald)</string>
+    <string name="about_source">Quellcode</string>
     <string name="about_notice_body">EV Trigger Flows steht unter der PolyForm Noncommercial License 1.0.0 (https://polyformproject.org/licenses/noncommercial/1.0.0). Siehe die Datei LICENSE. Quellcode öffentlich einsehbar. Kommerzielle Nutzung nur mit gesonderter schriftlicher Lizenz von Julian Digital Products. Copyright (C) 2026 Julian Digital Products. Die Lizenz gewährt keine Rechte an den Namen „EV Trigger Flows“ und „Julian Digital Products“ oder an Logo und Icons der App.\n\nEV Trigger Flows steht in keiner Verbindung zu Tesla, Inc., und wird von Tesla weder unterstützt noch gesponsert. „Tesla“, „Model 3“, „Model Y“, „Model S“, „Model X“ und „Cybertruck“ sind Marken der Tesla, Inc. und werden nur beschreibend zur Kompatibilität genannt. Bluetooth® ist eine eingetragene Marke der Bluetooth SIG, Inc.\n\nDie BLE-Funktionen folgen dem öffentlich dokumentierten Tesla-Fahrzeugprotokoll (https://github.com/teslamotors/vehicle-command, Apache License 2.0). Übernommene Protocol-Buffer-Definitionen oder Protokolldetails aus diesem Projekt bleiben unter der Apache License 2.0.\n\nOpen-Source-Komponenten und die Google-Play-Dienste-Bibliothek sind beide unter „Open-Source-Lizenzen“ aufgeführt. Die Google-Play-Dienste-Bibliothek ist proprietär (Android SDK / Google Play services terms). Dieselbe Liste mit Versionen und Links liegt in THIRD_PARTY_NOTICES.md. Die Protocol-Buffers-Laufzeit (BSD 3-Clause, Copyright 2008 Google Inc.) und der NOTICE-Text von kotlinx.coroutines (Copyright 2016-2024 JetBrains s.r.o and contributors) stehen vollständig unter „Open-Source-Lizenzen“. Google Maps, Waze und die Tesla-App sind nicht enthalten; EV Trigger Flows öffnet sie nur per Android-Intent. Bilder und Grafiken (Logo, Launcher- und Store-Grafiken) sind eigene Werke des Autors.</string>
 
     <string name="vehicle_add">Fahrzeug hinzufügen</string>
@@ -187,12 +187,21 @@
     <string name="fail_no_vehicle">Kein Fahrzeug eingerichtet. Lege dein Auto zuerst in EV Trigger Flows an.</string>
     <string name="setup_ble_permission">EV Trigger Flows braucht die Bluetooth-Berechtigung („Geräte in der Nähe“) für BLE-Automationen. Tippen, um EV Trigger Flows zu öffnen.</string>
     <string name="scheduled_in">Geplant in ca. %1$d Min</string>
+    <string name="scheduled_too_many">Zu viele geplante Aktionen warten (höchstens %1$d). Diese wurde nicht eingeplant.</string>
     <string name="evtf_now_active">EV Trigger Flows ist aktiv</string>
     <string name="evtf_now_passive">EV Trigger Flows ist passiv</string>
     <string name="shortcut_set_active">EV Trigger Flows aktiv</string>
     <string name="shortcut_set_passive">EV Trigger Flows passiv</string>
     <string name="create_shortcut_title">EVTF-Shortcut</string>
-    <string name="create_shortcut_desc">Wähle eine Aktion. Der Shortcut enthält deinen EVTF-Token, damit die App, in der du ihn anlegst, ihn als vertrauenswürdigen Auslöser starten kann.</string>
+    <string name="create_shortcut_desc">Wähle eine Aktion. Der Shortcut bekommt einen eigenen Schlüssel nur für genau diese Aktion und diesen Wert, damit die App, in der du ihn anlegst, ihn als vertrauenswürdigen Auslöser starten kann. Unter Automation kannst du ihn jederzeit widerrufen.</string>
+    <string name="create_shortcut_confirm_title">Diese App zulassen?</string>
+    <string name="create_shortcut_confirm_text">%1$s (%2$s) darf danach „%3$s“ ohne Rückfrage ausführen. Erlaube das nur Apps, die du selbst installiert hast und denen du vertraust.</string>
+    <string name="create_shortcut_unknown_app">Unbekannte App</string>
+    <string name="create_shortcut_allow">Zulassen</string>
+    <string name="automation_grants_title">Apps mit Zugriff</string>
+    <string name="automation_grants_desc">Shortcuts, die du in anderen Apps angelegt hast (Tasker, Launcher). Jeder startet nur seine Aktion mit seinem Wert.</string>
+    <string name="automation_grants_empty">Keine App hat Zugriff.</string>
+    <string name="automation_grant_revoke">Widerrufen</string>
     <string name="settings_automation">Automation (Routinen, Tasker)</string>
     <string name="automation_intro">Samsung Routinen, Launcher und Widgets starten EVTF-Shortcuts. Diese enthalten deinen persönlichen EVTF-Token, daher vertraut EV Trigger Flows ihnen. Andere Apps, Links und fremde NFC-Tags haben keinen Token und dürfen nur Basis-Aktionen plus das, was du unten erlaubst.</string>
     <string name="automation_notify_desc">Erlaube Benachrichtigungen, damit EV Trigger Flows Ergebnisse anzeigen und Bestätigungen anfragen kann, wenn eine Routine läuft.</string>
@@ -319,6 +328,7 @@
     <string name="report_share">Teilen (E-Mail, Messenger …)</string>
     <string name="report_privacy">Du entscheidest, wohin der Bericht geht (teilen oder kopieren). Die VIN wird gekürzt, Schlüssel oder Tokens sind nicht enthalten.</string>
     <string name="report_send">Bericht senden</string>
+    <string name="watch_start_assistant">Starten, %1$s</string>
     <string name="wear_pair_title">Uhr koppeln</string>
     <string name="wear_pair_card_desc">Den eigenen Schlüssel der Uhr mit dem Auto koppeln, damit sie ohne Handy funktioniert. Geführt von hier aus.</string>
     <string name="wear_pair_intro">Die Uhr bekommt einen eigenen Schlüssel (unabhängig vom Handy und von der Tesla-App). Dieser Assistent steuert die Uhr von hier aus: Er zeigt, was fehlt, testet die Verbindung und koppelt. EV Trigger Flows muss auf der Uhr installiert sein, die Uhr in der Nähe des Autos.</string>
@@ -413,7 +423,10 @@
     <string name="finder_age_now">gerade eben</string>
     <string name="finder_age_minutes">vor %1$d min</string>
     <string name="finder_age_hours">vor %1$d h</string>
-    <string name="finder_age_days">vor %1$d Tagen</string>
+    <plurals name="finder_age_days">
+        <item quantity="one">vor %1$d Tag</item>
+        <item quantity="other">vor %1$d Tagen</item>
+    </plurals>
     <string name="finder_widget_label">EV Trigger Flows Auto finden</string>
     <string name="finder_widget_no_car">Noch keine Autoposition</string>
     <string name="finder_widget_no_gps">Kein Standort</string>

@@ -8,15 +8,7 @@ import org.junit.Test
 /** Regression tests for the legal and store texts fixed in the review of 20.11.2026 (B2–B8). */
 class LegalDocsTest {
   private val policy by lazy { RepoFiles.read("docs/privacy-policy.md") }
-  private val playConsole by lazy { RepoFiles.read("docs/play/PLAY_CONSOLE.md") }
   private val notices by lazy { RepoFiles.read("THIRD_PARTY_NOTICES.md") }
-
-  /** B2: Play needs its own background-location declaration, not only the foreground-service one. */
-  @Test
-  fun playConsoleRequiresTheBackgroundLocationDeclaration() {
-    assertFalse(playConsole.contains("Pflicht ist nur die Erklärung zum **Vordergrunddienst**"))
-    assertTrue(playConsole.contains("Standort im Hintergrund (Pflicht)"))
-  }
 
   /** B3: these entries are merged into the watch's release manifest by WorkManager and Play services. */
   @Test
@@ -43,7 +35,6 @@ class LegalDocsTest {
   @Test
   fun noRemovedGitHubReportButtonInTheTexts() {
     for (text in listOf("GitHub (soon)", "GitHub (bald)")) assertFalse(text, policy.contains(text))
-    assertFalse(playConsole.contains("vorausgefülltes GitHub-Issue"))
   }
 
   /** B6: Play and direct download use the same package; the old text named it twice as if they differed. */

@@ -23,8 +23,8 @@ class StringResourcesTest {
     for (module in listOf("app", "wear")) {
       val files = languages(module)
       assertTrue("$module: fewer than two languages", files.size >= 2)
-      val base = keys(files.single { it.parentFile.name == "values" })
-      for (file in files) assertEquals("$module/${file.parentFile.name}", emptySet<String>(), base - keys(file))
+      val base = keys(files.single { requireNotNull(it.parentFile).name == "values" })
+      for (file in files) assertEquals("$module/${requireNotNull(file.parentFile).name}", emptySet<String>(), base - keys(file))
     }
   }
 
@@ -39,7 +39,7 @@ class StringResourcesTest {
     )
     for (file in languages("app")) {
       val present = keys(file)
-      for (key in ux) assertTrue("$key missing in ${file.parentFile.name}", key in present)
+      for (key in ux) assertTrue("$key missing in ${requireNotNull(file.parentFile).name}", key in present)
     }
   }
 

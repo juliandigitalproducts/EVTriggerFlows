@@ -1,8 +1,8 @@
 package de.juliandigitalproducts.evtriggerflows.automation
 
+import androidx.core.net.toUri
 import android.content.Context
 import android.content.Intent
-import android.net.Uri
 import android.provider.Settings
 
 /**
@@ -13,6 +13,6 @@ object BackgroundLaunch {
   fun allowed(context: Context): Boolean = Settings.canDrawOverlays(context)
 
   fun settingsIntent(context: Context): Intent =
-    Intent(Settings.ACTION_MANAGE_OVERLAY_PERMISSION, Uri.parse("package:${context.packageName}"))
+    Intent(Settings.ACTION_MANAGE_OVERLAY_PERMISSION, "package:${context.packageName}".toUri())
       .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
 }

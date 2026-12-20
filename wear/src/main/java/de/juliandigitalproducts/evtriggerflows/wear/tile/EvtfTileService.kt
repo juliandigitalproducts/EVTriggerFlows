@@ -6,6 +6,7 @@ import androidx.wear.protolayout.DimensionBuilders.dp
 import androidx.wear.protolayout.DeviceParametersBuilders.DeviceParameters
 import androidx.wear.protolayout.LayoutElementBuilders
 import androidx.wear.protolayout.ModifiersBuilders.Clickable
+import androidx.wear.protolayout.ProtoLayoutScope
 import androidx.wear.protolayout.ResourceBuilders.AndroidImageResourceByResId
 import androidx.wear.protolayout.ResourceBuilders.ImageResource
 import androidx.wear.protolayout.ResourceBuilders.Resources
@@ -49,20 +50,18 @@ class EvtfTileService : TileService() {
   ): ListenableFuture<Resources> {
     val resources = Resources.Builder()
       .setVersion(RESOURCES_VERSION)
-      .addIdToImageMapping(
-        ICON_ID,
-        ImageResource.Builder()
-          .setAndroidResourceByResId(
-            AndroidImageResourceByResId.Builder().setResourceId(R.drawable.ic_evtf_mark).build(),
-          )
-          .build(),
-      )
+      .addIdToImageMapping(ICON_ID, appIcon())
       .build()
     return CallbackToFutureAdapter.getFuture { completer ->
       completer.set(resources)
       "EvtfTileResources"
     }
   }
+
+  private fun appIcon(): ImageResource =
+    ImageResource.Builder()
+      .setAndroidResourceByResId(AndroidImageResourceByResId.Builder().setResourceId(R.drawable.ic_evtf_mark).build())
+      .build()
 
   private fun launch(action: EvtfAction): Clickable =
     Clickable.Builder()
@@ -92,8 +91,8 @@ class EvtfTileService : TileService() {
     PrimaryLayout.Builder(device)
       .setResponsiveContentInsetEnabled(true)
       .setPrimaryLabelTextContent(
-        LayoutElementBuilders.Image.Builder()
-          .setResourceId(ICON_ID)
+        LayoutElementBuilders.Image.Builder(ProtoLayoutScope())
+          .setImageResource(appIcon(), ICON_ID)
           .setWidth(dp(24f))
           .setHeight(dp(24f))
           .build(),

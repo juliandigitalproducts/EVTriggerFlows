@@ -72,7 +72,7 @@ fun VehicleArt(
   val palette = EvtfColors.current
   val hasAnimation = charging || fx.hasActiveAnimations()
   val now by rememberFrameClock(active = hasAnimation)
-  val status = CarStatus(charging = charging, climate = climate, sentry = snapshot?.sentry == true, battery = if (known) snapshot?.batteryPercent else null, seatHeat = listOfNotNull(snapshot?.seatHeatFrontLeft, snapshot?.seatHeatFrontRight, snapshot?.seatHeatRearLeft, snapshot?.seatHeatRearCenter, snapshot?.seatHeatRearRight).any { it > 0 })
+  val status = CarStatus(charging = charging, climate = climate, sentry = snapshot?.sentry == true, battery = if (known) snapshot.batteryPercent else null, seatHeat = listOfNotNull(snapshot?.seatHeatFrontLeft, snapshot?.seatHeatFrontRight, snapshot?.seatHeatRearLeft, snapshot?.seatHeatRearCenter, snapshot?.seatHeatRearRight).any { it > 0 })
   val badgePulse by rememberAmbientPulse(1f, 1.12f, 1400, label = "badgePulse", enabled = onOpen != null)
 
   Box(
@@ -84,7 +84,7 @@ fun VehicleArt(
       val center = Offset(size.width / 2f, size.height / 2f)
       val radius = min(size.width, size.height) / 2f - 10f
       drawBatteryRing(
-        center, radius, if (known) snapshot?.batteryPercent else null, charging, now, palette.isDark && !palette.material, palette.muted,
+        center, radius, if (known) snapshot.batteryPercent else null, charging, now, palette.isDark && !palette.material, palette.muted,
         material = palette.material, chargeLimit = snapshot?.chargeLimit,
       )
       // Gentle idle turn so the car reads as 3D; the full-screen view turns with the finger.
@@ -107,12 +107,12 @@ fun VehicleArt(
     }
     if (known) {
       Row(Modifier.align(Alignment.BottomCenter), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-        snapshot?.locked?.let { locked ->
+        snapshot.locked?.let { locked ->
           StateChip(if (locked) Icons.Filled.Lock else Icons.Filled.LockOpen, if (locked) palette.success else palette.warning)
         }
         if (charging) {
-          val kw = snapshot?.chargingPowerKw ?: 0
-          val minutes = snapshot?.minutesToFull ?: 0
+          val kw = snapshot.chargingPowerKw
+          val minutes = snapshot.minutesToFull
           val text = listOfNotNull(
             "$kw kW".takeIf { kw > 0 },
             stringResource(R.string.st_full_in_short, de.juliandigitalproducts.evtriggerflows.ui.tiles.formatMinutes(minutes)).takeIf { minutes > 0 },
@@ -120,7 +120,7 @@ fun VehicleArt(
           StateChip(Icons.Filled.Bolt, palette.success, text, pulse = true)
         }
         if (climate) StateChip(Icons.Filled.AcUnit, palette.accent)
-        if (snapshot?.sentry == true) StateChip(Icons.Filled.Shield, palette.critical)
+        if (snapshot.sentry == true) StateChip(Icons.Filled.Shield, palette.critical)
       }
     }
   }

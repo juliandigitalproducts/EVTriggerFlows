@@ -1,5 +1,6 @@
 package de.juliandigitalproducts.evtriggerflows.ui.tiles
 
+import androidx.compose.material.icons.automirrored.filled.VolumeUp
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.AirlineSeatReclineNormal
 import androidx.compose.material.icons.filled.DeviceThermostat
@@ -13,7 +14,6 @@ import androidx.compose.material.icons.filled.Pets
 import androidx.compose.material.icons.filled.Power
 import androidx.compose.material.icons.filled.Security
 import androidx.compose.material.icons.filled.Thermostat
-import androidx.compose.material.icons.filled.VolumeUp
 import androidx.compose.material.icons.filled.Window
 import androidx.compose.ui.graphics.vector.ImageVector
 import de.juliandigitalproducts.evtriggerflows.R
@@ -83,7 +83,7 @@ enum class MultiTile(
       DOORS -> Icons.Filled.DoorFront
       WINDOWS -> Icons.Filled.Window
       CHARGE_PORT -> Icons.Filled.Power
-      VOLUME -> Icons.Filled.VolumeUp
+      VOLUME -> Icons.AutoMirrored.Filled.VolumeUp
       MEDIA -> Icons.Filled.MusicNote
       SENTRY -> Icons.Filled.Security
       STEERING -> SteeringWheelIcon

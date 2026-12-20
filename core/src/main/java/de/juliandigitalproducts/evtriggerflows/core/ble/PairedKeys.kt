@@ -1,5 +1,6 @@
 package de.juliandigitalproducts.evtriggerflows.core.ble
 
+import androidx.core.content.edit
 import android.content.Context
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
@@ -28,7 +29,7 @@ object PairedKeys {
     val next = if (paired) current + v else current - v
     if (next == current) return
     _vins.value = next
-    prefs(context).edit().putStringSet(KEY, next).apply()
+    prefs(context).edit { putStringSet(KEY, next) }
   }
 
   private fun prefs(context: Context) = context.applicationContext.getSharedPreferences(PREFS, Context.MODE_PRIVATE)

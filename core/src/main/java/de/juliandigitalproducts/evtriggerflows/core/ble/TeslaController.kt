@@ -1,5 +1,6 @@
 package de.juliandigitalproducts.evtriggerflows.core.ble
 
+import android.os.Build
 import android.Manifest
 import android.content.Context
 import android.content.pm.PackageManager
@@ -57,17 +58,18 @@ object TeslaController {
   ) : Exception(message)
 
   /** Everything EV Trigger Flows asks for before Bluetooth use. Location: Android hides the car's iBeacon advertisement without it. */
-  val BLE_PERMISSIONS = arrayOf(
+  val BLE_PERMISSIONS = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) arrayOf(
     Manifest.permission.BLUETOOTH_SCAN,
     Manifest.permission.BLUETOOTH_CONNECT,
     Manifest.permission.ACCESS_FINE_LOCATION,
     Manifest.permission.ACCESS_COARSE_LOCATION,
-  )
+  ) else emptyArray()
 
   fun hasBlePermission(context: Context): Boolean =
-    arrayOf(Manifest.permission.BLUETOOTH_SCAN, Manifest.permission.BLUETOOTH_CONNECT).all {
-      ContextCompat.checkSelfPermission(context, it) == PackageManager.PERMISSION_GRANTED
-    }
+    Build.VERSION.SDK_INT >= Build.VERSION_CODES.S &&
+      arrayOf(Manifest.permission.BLUETOOTH_SCAN, Manifest.permission.BLUETOOTH_CONNECT).all {
+        ContextCompat.checkSelfPermission(context, it) == PackageManager.PERMISSION_GRANTED
+      }
 
   /**
    * [minRssi]: only send when the car's signal on the authenticated connection is at least this strong. Used by

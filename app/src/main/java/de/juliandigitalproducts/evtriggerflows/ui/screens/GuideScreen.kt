@@ -60,6 +60,7 @@ import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.LifecycleResumeEffect
 import de.juliandigitalproducts.evtriggerflows.R
 import de.juliandigitalproducts.evtriggerflows.automation.BackgroundLaunch
+import de.juliandigitalproducts.evtriggerflows.core.runBestEffort
 import de.juliandigitalproducts.evtriggerflows.nfc.KeyCardRegistration
 import de.juliandigitalproducts.evtriggerflows.nfc.NfcWriteActivity
 import de.juliandigitalproducts.evtriggerflows.ui.EvtfUiState
@@ -133,7 +134,7 @@ fun GuideScreen(vm: EvtfViewModel, state: EvtfUiState, onBack: () -> Unit, go: G
         done = overlay,
         steps = stringResource(R.string.guide_overlay_steps),
         actions = listOf(
-          stringResource(R.string.overlay_button) to { runCatching { context.startActivity(BackgroundLaunch.settingsIntent(context)) }; Unit },
+          stringResource(R.string.overlay_button) to { runBestEffort("open overlay settings") { context.startActivity(BackgroundLaunch.settingsIntent(context)) } },
         ),
       )
       GuideCard(
@@ -187,7 +188,7 @@ fun GuideScreen(vm: EvtfViewModel, state: EvtfUiState, onBack: () -> Unit, go: G
 
 fun openNfcSettings(context: android.content.Context) {
   runCatching { context.startActivity(Intent(Settings.ACTION_NFC_SETTINGS).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)) }
-    .onFailure { runCatching { context.startActivity(Intent(Settings.ACTION_WIRELESS_SETTINGS).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)) } }
+    .onFailure { runBestEffort("open wireless settings") { context.startActivity(Intent(Settings.ACTION_WIRELESS_SETTINGS).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)) } }
 }
 
 @Composable

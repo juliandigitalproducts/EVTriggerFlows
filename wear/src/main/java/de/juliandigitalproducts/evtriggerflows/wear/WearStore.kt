@@ -1,10 +1,12 @@
 package de.juliandigitalproducts.evtriggerflows.wear
 
+import androidx.core.content.edit
 import android.content.ComponentName
 import android.content.Context
 import androidx.wear.watchface.complications.datasource.ComplicationDataSourceUpdateRequester
 import com.google.android.gms.wearable.DataItem
 import com.google.android.gms.wearable.DataMapItem
+import de.juliandigitalproducts.evtriggerflows.core.runBestEffort
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.serialization.Serializable
@@ -111,7 +113,7 @@ object WearStore {
     load(context)
     if (config == _config.value) return
     _config.value = config
-    context.applicationContext.getSharedPreferences(PREFS, Context.MODE_PRIVATE).edit().putString(KEY_CONFIG, json.encodeToString(config)).apply()
+    context.applicationContext.getSharedPreferences(PREFS, Context.MODE_PRIVATE).edit { putString(KEY_CONFIG, json.encodeToString(config)) }
     update(context, ActionSlot1Complication::class.java, ActionSlot2Complication::class.java, ActionSlot3Complication::class.java, ActionSlot4Complication::class.java)
   }
 
@@ -119,7 +121,7 @@ object WearStore {
     load(context)
     if (status == _status.value) return
     _status.value = status
-    context.applicationContext.getSharedPreferences(PREFS, Context.MODE_PRIVATE).edit().putString(KEY_STATUS, json.encodeToString(status)).apply()
+    context.applicationContext.getSharedPreferences(PREFS, Context.MODE_PRIVATE).edit { putString(KEY_STATUS, json.encodeToString(status)) }
     update(
       context,
       BatteryComplication::class.java, RangeComplication::class.java, InsideTempComplication::class.java,
@@ -129,7 +131,7 @@ object WearStore {
 
   private fun update(context: Context, vararg services: Class<*>) {
     for (service in services) {
-      runCatching { ComplicationDataSourceUpdateRequester.create(context, ComponentName(context, service)).requestUpdateAll() }
+      runBestEffort("refresh complication") { ComplicationDataSourceUpdateRequester.create(context, ComponentName(context, service)).requestUpdateAll() }
     }
   }
 

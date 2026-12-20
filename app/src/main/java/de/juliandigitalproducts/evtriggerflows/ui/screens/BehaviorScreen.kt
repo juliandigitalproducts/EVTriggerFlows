@@ -25,6 +25,7 @@ import androidx.compose.material3.TextButton
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.platform.testTag
+import de.juliandigitalproducts.evtriggerflows.core.runBestEffort
 import de.juliandigitalproducts.evtriggerflows.ui.DeniedAction
 import kotlinx.coroutines.launch
 import androidx.compose.material3.HorizontalDivider
@@ -101,7 +102,7 @@ fun BehaviorScreen(vm: EvtfViewModel, state: EvtfUiState, onBack: () -> Unit, on
         duration = SnackbarDuration.Long,
       )
       if (answer == SnackbarResult.ActionPerformed) {
-        if (next == DeniedAction.RETRY) askProximity() else runCatching { context.startActivity(PermissionState.appSettingsIntent(context)) }
+        if (next == DeniedAction.RETRY) askProximity() else runBestEffort("open permission settings") { context.startActivity(PermissionState.appSettingsIntent(context)) }
       }
     }
   }
@@ -116,7 +117,7 @@ fun BehaviorScreen(vm: EvtfViewModel, state: EvtfUiState, onBack: () -> Unit, on
   val backgroundLauncher = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { granted ->
     backgroundLocation = granted
     // Android 11+ only offers "Allow all the time" in the app's settings page.
-    if (!granted) runCatching {
+    if (!granted) runBestEffort("open app settings") {
       context.startActivity(
         android.content.Intent(android.provider.Settings.ACTION_APPLICATION_DETAILS_SETTINGS, android.net.Uri.fromParts("package", context.packageName, null))
           .addFlags(android.content.Intent.FLAG_ACTIVITY_NEW_TASK),

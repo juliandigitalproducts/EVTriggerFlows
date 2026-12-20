@@ -1,8 +1,8 @@
 package de.juliandigitalproducts.evtriggerflows.wear
 
+import androidx.core.net.toUri
 import android.content.Context
 import android.content.Intent
-import android.net.Uri
 import androidx.wear.remote.interactions.RemoteActivityHelper
 import java.util.concurrent.TimeUnit
 import kotlinx.coroutines.Dispatchers
@@ -31,7 +31,7 @@ object WearSync {
    */
   suspend fun openPairingOnPhone(context: Context): Boolean {
     val node = phoneNode(context) ?: return false
-    val intent = Intent(Intent.ACTION_VIEW, Uri.parse(WearContract.DEEP_LINK_WEAR_PAIR))
+    val intent = Intent(Intent.ACTION_VIEW, WearContract.DEEP_LINK_WEAR_PAIR.toUri())
       .addCategory(Intent.CATEGORY_BROWSABLE)
     val opened = runCatching {
       withContext(Dispatchers.IO) {

@@ -11,7 +11,6 @@ import de.juliandigitalproducts.evtriggerflows.core.EvtfAction
 import de.juliandigitalproducts.evtriggerflows.core.EvtfCategory
 import de.juliandigitalproducts.evtriggerflows.core.EvtfSettings
 import de.juliandigitalproducts.evtriggerflows.core.CommandResult
-import de.juliandigitalproducts.evtriggerflows.core.DeepLinks
 import de.juliandigitalproducts.evtriggerflows.core.FailureCode
 import de.juliandigitalproducts.evtriggerflows.core.Vehicle
 

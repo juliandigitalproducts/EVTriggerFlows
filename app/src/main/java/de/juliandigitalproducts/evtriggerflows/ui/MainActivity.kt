@@ -3,6 +3,7 @@ package de.juliandigitalproducts.evtriggerflows.ui
 import android.content.Intent
 import androidx.glance.appwidget.updateAll
 import androidx.lifecycle.lifecycleScope
+import de.juliandigitalproducts.evtriggerflows.core.runBestEffort
 import kotlinx.coroutines.launch
 import de.juliandigitalproducts.evtriggerflows.widget.CarFinderWidget
 import android.os.Bundle
@@ -73,7 +74,7 @@ class MainActivity : FragmentActivity() {
   override fun onResume() {
     super.onResume()
     // The "find my car" widget shows the distance from the phone's position: refresh it when the app opens.
-    lifecycleScope.launch { runCatching { CarFinderWidget().updateAll(this@MainActivity) } }
+    lifecycleScope.launch { runBestEffort("refresh finder widget") { CarFinderWidget().updateAll(this@MainActivity) } }
     KeyCardRegistration.setForeground(this, resumed = true)
   }
 

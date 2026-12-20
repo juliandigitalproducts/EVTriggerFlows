@@ -7,6 +7,7 @@ import androidx.datastore.preferences.core.Preferences
 import androidx.datastore.preferences.core.edit
 import androidx.datastore.preferences.core.emptyPreferences
 import androidx.datastore.preferences.core.stringPreferencesKey
+import androidx.datastore.preferences.core.stringSetPreferencesKey
 import androidx.datastore.preferences.preferencesDataStore
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.first
@@ -53,6 +54,8 @@ class EvtfStore(private val context: Context) {
   private val keySnapshotPrefix = "snapshot_"
   private val keyToken = stringPreferencesKey("trigger_token")
   private val keyNfcToken = stringPreferencesKey("nfc_token")
+  private val keyGrantSecret = stringPreferencesKey("grant_secret")
+  private val keyGrants = stringSetPreferencesKey("app_grants")
 
   val settings: Flow<EvtfSettings> = context.dataStore.data.map { prefs ->
     prefs[keySettings]?.let { runCatching { json.decodeFromString<EvtfSettings>(it) }.getOrNull() }
@@ -112,9 +115,33 @@ class EvtfStore(private val context: Context) {
 
   suspend fun rotateNfcToken(): String = newToken().also { t -> context.dataStore.edit { it[keyNfcToken] = t } }
 
+  /** Grants for other apps (code review E1), newest first. */
+  val grants: Flow<List<AppGrant>> = context.dataStore.data.map { prefs ->
+    prefs[keyGrants].orEmpty().mapNotNull(AppGrant::decode).sortedByDescending { it.createdAt }
+  }
+
+  /** Creates a revocable grant for [packageName] and returns its token, bound to [actionId] and [value]. */
+  suspend fun createGrant(packageName: String?, actionId: String, value: String?): String {
+    val id = java.util.UUID.randomUUID().toString().replace("-", "").take(20)
+    val grant = AppGrant(id, packageName.orEmpty(), actionId, value?.trim().orEmpty(), System.currentTimeMillis())
+    val secret = tokenFor(keyGrantSecret)
+    context.dataStore.edit { it[keyGrants] = it[keyGrants].orEmpty() + grant.encode() }
+    return ActionTokens.forGrant(secret, id, actionId, value)
+  }
+
+  suspend fun revokeGrant(id: String) {
+    context.dataStore.edit { prefs -> prefs[keyGrants] = prefs[keyGrants].orEmpty().filterNot { AppGrant.decode(it)?.id == id }.toSet() }
+  }
+
   /** Decides the trust level of an incoming request for [actionId], see [ActionTokens.resolveSource]. */
-  suspend fun resolveSource(actionId: String?, extraToken: String?, uriToken: String?): TriggerSource =
-    ActionTokens.resolveSource(actionId, extraToken, uriToken, triggerSecret = { triggerToken() }, nfcSecret = { nfcToken() })
+  suspend fun resolveSource(actionId: String?, extraToken: String?, uriToken: String?, value: String? = null): TriggerSource {
+    val grantSecret = if (ActionTokens.grantIdOf(extraToken) != null) tokenFor(keyGrantSecret) else ""
+    val active = if (grantSecret.isNotEmpty()) grants.first().map { it.id }.toSet() else emptySet()
+    return ActionTokens.resolveSource(
+      actionId, extraToken, uriToken, triggerSecret = { triggerToken() }, nfcSecret = { nfcToken() },
+      grantCheck = { ActionTokens.matchesGrant(it, grantSecret, actionId, value) { id -> id in active } },
+    )
+  }
 
   /** Reads or creates the secret in one edit, so two first callers can never create two different secrets. */
   private suspend fun tokenFor(key: androidx.datastore.preferences.core.Preferences.Key<String>): String {
@@ -192,5 +219,18 @@ class EvtfStore(private val context: Context) {
       instance ?: synchronized(this) {
         instance ?: EvtfStore(context.applicationContext).also { instance = it }
       }
+  }
+}
+
+/** One other app allowed to run one action with one value (code review E1). */
+data class AppGrant(val id: String, val packageName: String, val actionId: String, val value: String, val createdAt: Long) {
+  fun encode(): String = listOf(id, packageName, actionId, value, createdAt.toString()).joinToString("\t") { it.replace("\t", " ") }
+
+  companion object {
+    fun decode(raw: String): AppGrant? {
+      val p = raw.split("\t")
+      if (p.size != 5) return null
+      return AppGrant(p[0], p[1], p[2], p[3], p[4].toLongOrNull() ?: 0L)
+    }
   }
 }

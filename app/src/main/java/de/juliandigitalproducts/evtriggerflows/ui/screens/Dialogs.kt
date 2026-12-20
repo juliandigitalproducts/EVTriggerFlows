@@ -1,5 +1,6 @@
 package de.juliandigitalproducts.evtriggerflows.ui.screens
 
+import androidx.compose.runtime.mutableFloatStateOf
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -62,7 +63,7 @@ fun ValueInputDialog(
   val range = ActionPolicy.valueRange(action)
   if (range != null) {
     // Numbers: a slider in the action's range (seat level, volume, temperature, limit, amps).
-    var pick by remember { mutableStateOf(((range.first + range.last) / 2).toFloat()) }
+    var pick by remember { mutableFloatStateOf(((range.first + range.last) / 2).toFloat()) }
     val n = pick.toInt()
     val shown = when (action) {
       EvtfAction.CHARGE_LIMIT -> "$n %"

@@ -80,7 +80,7 @@ fun packTiles(sizes: List<Pair<Int, Int>>, columns: Int): Pair<List<IntOffset>, 
       }
       if (found == null) r++
     }
-    val pos = found!!
+    val pos = found
     while (rows.size < pos.y + h) rows += BooleanArray(columns)
     for (rr in pos.y until pos.y + h) for (cc in pos.x until pos.x + w) rows[rr][cc] = true
     pos

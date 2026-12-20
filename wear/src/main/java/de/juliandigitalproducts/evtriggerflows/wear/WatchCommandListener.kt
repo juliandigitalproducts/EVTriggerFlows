@@ -9,6 +9,7 @@ import com.google.android.gms.wearable.DataMapItem
 import com.google.android.gms.wearable.MessageEvent
 import com.google.android.gms.wearable.Wearable
 import com.google.android.gms.wearable.WearableListenerService
+import de.juliandigitalproducts.evtriggerflows.core.runBestEffort
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.runBlocking
 import kotlinx.coroutines.withContext
@@ -112,7 +113,7 @@ class WatchCommandListener : WearableListenerService() {
 
     /** Reads the latest config the phone published, in case a change arrived while nothing was listening. */
     private suspend fun syncVehicle(context: Context) {
-      runCatching {
+      runBestEffort("read watch vehicle") {
         val buffer = com.google.android.gms.tasks.Tasks.await(Wearable.getDataClient(context).dataItems)
         buffer.filter { it.uri.path == WearContract.PATH_CONFIG }.forEach { storeVehicle(context, it) }
         buffer.release()
@@ -158,7 +159,7 @@ class WatchCommandListener : WearableListenerService() {
     )
 
     private suspend fun send(context: Context, phone: String, state: WatchState) {
-      runCatching {
+      runBestEffort("send watch state") {
         com.google.android.gms.tasks.Tasks.await(
           Wearable.getMessageClient(context).sendMessage(phone, WearContract.MSG_WATCH_STATE, state.encode().toByteArray()),
         )

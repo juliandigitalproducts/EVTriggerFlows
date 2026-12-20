@@ -7,6 +7,7 @@ import de.juliandigitalproducts.evtriggerflows.action.ActionInfo
 import de.juliandigitalproducts.evtriggerflows.core.EvtfAction
 import de.juliandigitalproducts.evtriggerflows.core.VehicleSnapshot
 import de.juliandigitalproducts.evtriggerflows.core.WearContract
+import de.juliandigitalproducts.evtriggerflows.core.runBestEffort
 
 object WearPush {
   fun pushConfig(
@@ -29,7 +30,7 @@ object WearPush {
       dataMap.putString(WearContract.KEY_VEHICLE, vehicleName)
       dataMap.putLong(WearContract.KEY_UPDATED, System.currentTimeMillis())
     }.asPutDataRequest().setUrgent()
-    runCatching { Wearable.getDataClient(context).putDataItem(request) }
+    runBestEffort("send watch configuration") { Wearable.getDataClient(context).putDataItem(request) }
   }
 
   fun pushStatus(context: Context, snapshot: VehicleSnapshot, vehicleName: String) {
@@ -45,6 +46,6 @@ object WearPush {
       dataMap.putLong(WearContract.KEY_UPDATED, snapshot.updatedAt)
       dataMap.putString(WearContract.KEY_SNAPSHOT, kotlinx.serialization.json.Json.encodeToString(VehicleSnapshot.serializer(), snapshot))
     }.asPutDataRequest().setUrgent()
-    runCatching { Wearable.getDataClient(context).putDataItem(request) }
+    runBestEffort("send watch status") { Wearable.getDataClient(context).putDataItem(request) }
   }
 }

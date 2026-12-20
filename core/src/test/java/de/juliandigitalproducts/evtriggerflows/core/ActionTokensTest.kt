@@ -54,4 +54,34 @@ class ActionTokensTest {
     assertEquals(TriggerSource.TRUSTED, source)
     assertEquals(0, nfcReads)
   }
+
+  @Test fun grantTokenIsBoundToActionValueAndActiveGrant() {
+    val id = "a1b2c3d4e5f6"
+    val token = ActionTokens.forGrant(secret, id, EvtfAction.CHARGE_LIMIT.id, " 80 ")
+    val active = setOf(id)
+    fun ok(t: String?, action: String?, value: String?, grants: Set<String> = active) =
+      ActionTokens.matchesGrant(t, secret, action, value, isActive = { it in grants })
+    assertTrue(token.startsWith("g1.$id."))
+    assertEquals(id, ActionTokens.grantIdOf(token))
+    assertTrue(ok(token, EvtfAction.CHARGE_LIMIT.id, "80"))
+    assertFalse("other value", ok(token, EvtfAction.CHARGE_LIMIT.id, "100"))
+    assertFalse("no value", ok(token, EvtfAction.CHARGE_LIMIT.id, null))
+    assertFalse("other action", ok(token, EvtfAction.UNLOCK.id, "80"))
+    assertFalse("revoked", ok(token, EvtfAction.CHARGE_LIMIT.id, "80", emptySet()))
+    assertFalse("other install", ActionTokens.matchesGrant(token, secret.reversed(), EvtfAction.CHARGE_LIMIT.id, "80") { true })
+    val forged = "g1.zzzzzzzz9." + token.substringAfterLast('.')
+    assertFalse("forged id", ok(forged, EvtfAction.CHARGE_LIMIT.id, "80", setOf("zzzzzzzz9")))
+    assertEquals(null, ActionTokens.grantIdOf("g1.UPPER.x"))
+  }
+
+  @Test fun aRevokedGrantTokenIsNeverTrustedEvenIfItLooksLikeAnActionToken() {
+    val id = "q9w8e7r6t5"
+    val token = ActionTokens.forGrant(secret, id, EvtfAction.LOCK.id, null)
+    fun resolve(grants: Set<String>) = ActionTokens.resolveSource(
+      EvtfAction.LOCK.id, token, null, triggerSecret = { secret }, nfcSecret = { secret.reversed() },
+      grantCheck = { ActionTokens.matchesGrant(it, secret, EvtfAction.LOCK.id, null) { g -> g in grants } },
+    )
+    assertEquals(TriggerSource.TRUSTED, resolve(setOf(id)))
+    assertEquals(TriggerSource.EXTERNAL, resolve(emptySet()))
+  }
 }

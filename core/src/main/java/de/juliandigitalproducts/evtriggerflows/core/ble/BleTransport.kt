@@ -1,5 +1,6 @@
 package de.juliandigitalproducts.evtriggerflows.core.ble
 
+import androidx.core.content.edit
 import android.annotation.SuppressLint
 import android.bluetooth.BluetoothDevice
 import android.bluetooth.BluetoothGatt
@@ -14,6 +15,7 @@ import android.bluetooth.le.ScanResult
 import android.bluetooth.le.ScanSettings
 import android.content.Context
 import android.os.Build
+import de.juliandigitalproducts.evtriggerflows.core.runBestEffort
 import java.io.ByteArrayOutputStream
 import java.util.UUID
 import kotlinx.coroutines.CompletableDeferred
@@ -113,11 +115,7 @@ class BleConnection internal constructor(private val context: Context) : Bluetoo
 
   internal suspend fun open(device: BluetoothDevice, timeoutMs: Long): Boolean {
     address = device.address
-    val g = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M) {
-      device.connectGatt(context, false, this, BluetoothDevice.TRANSPORT_LE)
-    } else {
-      device.connectGatt(context, false, this)
-    }
+    val g = device.connectGatt(context, false, this, BluetoothDevice.TRANSPORT_LE)
     gatt = g
     val ok = runCatching {
       withTimeoutOrNull(timeoutMs) {
@@ -240,8 +238,8 @@ class BleConnection internal constructor(private val context: Context) : Bluetoo
 
   fun close() {
     abortPending(java.io.IOException("Connection closed"))
-    runCatching { gatt?.disconnect() }
-    runCatching { gatt?.close() }
+    runBestEffort("disconnect Bluetooth") { gatt?.disconnect() }
+    runBestEffort("close Bluetooth") { gatt?.close() }
     gatt = null
   }
 
@@ -326,11 +324,11 @@ object BleTransport {
   }
 
   fun remember(context: Context, localName: String, address: String) {
-    if (address.isNotBlank()) prefs(context).edit().putString(localName, address).apply()
+    if (address.isNotBlank()) prefs(context).edit { putString(localName, address) }
   }
 
   fun forget(context: Context, localName: String) {
-    prefs(context).edit().remove(localName).apply()
+    prefs(context).edit { remove(localName) }
   }
 
   private fun prefs(context: Context) = context.getSharedPreferences("evtf_ble_devices", Context.MODE_PRIVATE)
@@ -396,7 +394,7 @@ object BleTransport {
         BleLog.add(if (it != null) "car found" else "not found ($seen advertisements seen)")
       }
     } finally {
-      runCatching { scanner.stopScan(cb) }
+      runBestEffort("stop Bluetooth scan") { scanner.stopScan(cb) }
     }
   }
 

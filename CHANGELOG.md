@@ -1,134 +1,171 @@
 # Changelog
 
+## 0.1.11
+
+### English
+
+- Watch tile previews adapt to the screen shape. Leaving a watch face confirmation closes it.
+- On Android 12, the app now checks your notification settings without asking for a permission introduced in Android 13.
+- Volume and navigation icons now follow the reading direction on your phone and watch.
+- In watch settings, screen readers now tell you whether Start opens pairing or NFC key card setup.
+- Open the public source code from About or the license notices.
+- The privacy link in About now opens the EV Trigger Flows policy, including the section on vehicle data.
+- When creating a shortcut, you can see which app gets access. Each shortcut runs just the chosen action. You can revoke it under Automation → Apps with access.
+- Identical actions scheduled by other apps are combined. Up to 20 actions can wait at a time.
+
+### Deutsch
+
+- Die Kachelvorschau passt sich der Displayform an. Wenn du eine Bestätigung vom Zifferblatt aus öffnest und verlässt, schließt sie sich.
+- Unter Android 12 prüft die App deine Benachrichtigungseinstellungen, ohne die erst ab Android 13 verfügbare Berechtigung vorauszusetzen.
+- Symbole für Lautstärke und Navigation folgen auf Smartphone und Uhr jetzt der Leserichtung.
+- In den Uhreinstellungen liest der Screenreader jetzt vor, ob „Starten“ die Kopplung oder die Einrichtung der NFC-Schlüsselkarte öffnet.
+- Du kannst den öffentlichen Quellcode über die App-Informationen oder die Lizenzhinweise öffnen.
+- Der Datenschutzlink unter „Über“ öffnet jetzt die Erklärung von EV Trigger Flows mit dem Abschnitt zu Fahrzeugdaten.
+- Beim Erstellen einer Verknüpfung siehst du, welche App Zugriff erhält. Jede Verknüpfung gilt nur für die gewählte Aktion und lässt sich unter „Automation → Apps mit Zugriff“ einzeln widerrufen.
+- Identische Aktionen, die andere Apps für später planen, werden zusammengefasst. Bis zu 20 Aktionen können gleichzeitig warten.
+
 ## 0.1.10
 
-- Google Play: EV Trigger Flows kommt in den Play Store, als Einmalkauf für Handy und Uhr zusammen. Die APK von
-  evtriggerflows.de bleibt kostenlos.
-- Google Play: In der Play-Version reagiert „Bei Annäherung entriegeln“ nur, solange die App geöffnet ist. Die APK
-  kann das weiterhin auch im Hintergrund.
-- Uhr: Lange Namen wie „Verriegeln“ passen jetzt in die Kacheln des Rasters, und die Vorschau in der Kachel-Auswahl
-  zeigt die echte Kachel.
+### English
+
+- Google Play: EV Trigger Flows is coming to the Play Store as a one-time purchase for phone and watch together. The
+  APK from evtriggerflows.de stays free.
+- Google Play: in the Play version, "Unlock on approach" only reacts while the app is open. The APK can still do it in
+  the background.
+- Watch: long names now fit into the tiles of the grid, and the preview in the tile picker shows the real tile.
+
+### Deutsch
+
+Du kannst die App im Play Store einmalig kaufen. Die Hinweise zur APK erklären, wie die Annäherung im Hintergrund funktioniert. Die Ansicht auf der Uhr passt sich besser an kleine Displays an.
 
 ## 0.1.9
 
-- Uhr: Die Kachel zeigt jetzt das App-Symbol, und in der Kachel-Auswahl erscheint eine echte Vorschau der Kachel
-  (Deutsch und Englisch).
+### English
+
+- Watch: the tile now shows the app icon, and the tile picker shows a real preview of the tile (German and English).
+
+### Deutsch
+
+Die Kachelauswahl auf deiner Uhr zeigt das App-Symbol und eine Vorschau der Kachel auf Deutsch oder Englisch.
 
 ## 0.1.8
 
-Ältere Versionen wurden aus Kompatibilitätsgründen entfernt. Bitte diese Version neu installieren, falls sich die alte
-nicht aktualisieren lässt.
+### English
 
-EV Trigger Flows macht dein Handy und deine Wear-OS-Uhr zur schnellen Fernbedienung und Automatisierungs-Zentrale für
-dein Tesla-Fahrzeug: ein Tipp, ein Widget, eine Routine oder ein NFC-Tag, und das Auto tut, was du willst. Ohne
-Tesla-Konto in der App, ohne Fleet API und ohne Cloud. EV Trigger Flows steht in keiner Verbindung zu Tesla, Inc.
+Older versions were removed for compatibility reasons. Please reinstall this version if the old one cannot be updated.
 
-### Downloads: welche Datei passt?
+EV Trigger Flows turns your phone and your Wear OS watch into a fast remote control and automation hub for your Tesla:
+one tap, a widget, a routine or an NFC tag, and the car does what you want. No Tesla account in the app, no Fleet API
+and no cloud. EV Trigger Flows is not affiliated with Tesla, Inc.
 
-- **Handy:** `EVTriggerFlows-Phone-arm64-v8a-0.1.8.apk` für fast alle aktuellen Handys (64 Bit).
-  `EVTriggerFlows-Phone-armeabi-v7a-0.1.8.apk` nur für ältere Geräte mit 32-Bit-System.
-- **Uhr (Wear OS):** `EVTriggerFlows-Wear-arm64-v8a-0.1.8.apk` für Uhren mit 64-Bit-System,
-  `EVTriggerFlows-Wear-armeabi-v7a-0.1.8.apk` für Uhren mit 32-Bit-System (z. B. Galaxy Watch 4 bis 6).
-  Lässt sich eine Datei nicht installieren, die andere nehmen.
-- Handy und Uhr immer in derselben Version installieren.
+#### Downloads: which file do I need?
 
-### Direkte Steuerung per Bluetooth
+- **Phone:** `EVTriggerFlows-Phone-arm64-v8a-0.1.8.apk` for almost all current phones (64-bit).
+  `EVTriggerFlows-Phone-armeabi-v7a-0.1.8.apk` only for older devices with a 32-bit system.
+- **Watch (Wear OS):** `EVTriggerFlows-Wear-arm64-v8a-0.1.8.apk` for watches with a 64-bit system,
+  `EVTriggerFlows-Wear-armeabi-v7a-0.1.8.apk` for watches with a 32-bit system (e.g. Galaxy Watch 4 to 6).
+  If one file does not install, take the other one.
+- Always install the same version on phone and watch.
 
-- EV Trigger Flows spricht direkt per Bluetooth Low Energy mit dem Auto, über Teslas öffentlich dokumentiertes
-  Fahrzeugbefehl-Protokoll. Keine Server, kein ständiges Abfragen über das Internet.
-- Ver- und Entriegeln, Fahrer- und Beifahrertür öffnen, Kofferraum öffnen und schließen, Frunk, Fenster lüften
-  oder schließen, Ladeklappe öffnen und schließen.
-- Klima ein/aus, Temperatur für Fahrer und Beifahrer, Enteisen, Klima halten, Hundemodus, Campingmodus,
-  Bioschutz-Modus, Überhitzungsschutz (auch nur Lüfter), Lenkradheizung.
-- Sitzheizung für jeden Sitz, Sitzbelüftung vorne, Sitz-Automatik.
-- Laden starten und stoppen, Ladelimit und Ladestrom einstellen.
-- Musik (Play/Pause, nächster und vorheriger Titel), Lautstärke, Wächtermodus, Hupen, Lichthupe, Aufwecken,
-  Fahren ohne Schlüssel.
-- Die Bluetooth-Steuerung ist zunächst aus. Einschalten unter Einstellungen → Verhalten, Status, Bluetooth & NFC,
-  Fahrzeug mit FIN anlegen und das Handy einmal mit deiner Schlüsselkarte koppeln. Der Schlüssel des Handys bleibt
-  im Android Keystore.
-- Manche Funktionen gibt es nur bei bestimmten Fahrzeugen.
+#### Direct control over Bluetooth
 
-### App-Verknüpfungen und Navigation (auch ohne Bluetooth)
+- EV Trigger Flows talks to the car directly over Bluetooth Low Energy, using Tesla's publicly documented vehicle
+  command protocol. No servers, no constant polling over the internet.
+- Lock and unlock, open driver and passenger door, open and close the trunk, frunk, vent or close the windows, open and
+  close the charge port.
+- Climate on/off, driver and passenger temperature, defrost, keep climate on, Dog Mode, Camp Mode, Bioweapon Defense
+  Mode, cabin overheat protection (also fan only), steering wheel heating.
+- Seat heating for every seat, front seat ventilation, automatic seats.
+- Start and stop charging, set the charge limit and charging current.
+- Media (play/pause, next and previous track), volume, Sentry Mode, horn, flash lights, wake up, keyless driving.
+- Bluetooth control is off at first. Turn it on under Settings → Behavior, Status, Bluetooth & NFC, add the car with its
+  VIN and pair the phone once with your key card. The phone's key stays in the Android Keystore.
+- Some functions only exist on certain cars.
 
-- Tesla-App öffnen, wenn möglich direkt bei Laden, Klima, Steuerung oder Standort.
-- Nach Hause, zur Arbeit oder zu jeder Adresse navigieren, mit Google Maps, Waze oder der Standard-App; Ziel teilen.
-- Heim- und Arbeitsadresse allgemein oder je Fahrzeug hinterlegen.
+#### App shortcuts and navigation (also without Bluetooth)
 
-### Live-Status
+- Open the Tesla app, where possible directly at charging, climate, controls or location.
+- Navigate home, to work or to any address with Google Maps, Waze or your default app; share a destination.
+- Store home and work addresses globally or per car.
 
-- Akku, Reichweite, Innen- und Außentemperatur, Verriegelung, Türen, Fenster, Ladeklappe, Sitzheizung,
-  Lautstärke und aktueller Titel.
-- Beim Laden: Leistung in kW, Zeit bis voll, Ladelimit und Ladestrom; die Werte zählen zwischen zwei Abfragen weiter.
-- Du bestimmst, wann gelesen wird: Akkuschutz (nur beim Herunterziehen), Smart oder festes Intervall.
-  Automatische Abfragen wecken das Auto nie.
+#### Live status
 
-### Design, Kacheln und Fahrzeugansicht
+- Battery, range, inside and outside temperature, locks, doors, windows, charge port, seat heating, volume and the
+  current track.
+- While charging: power in kW, time to full, charge limit and charging current; values keep counting between two reads.
+- You decide when the car is read: battery saver (pull to refresh only), smart or a fixed interval. Automatic reads
+  never wake the car.
 
-- Zwei Designs, jeweils hell und dunkel: Neon und Material.
-- Tabs Favoriten, Fahrzeug und Einstellungen. Jede Kachel lässt sich verschieben, entfernen oder zu den Favoriten
-  hinzufügen (lange drücken für den Bearbeitungsmodus).
-- Mehrfach-Kacheln fassen zusammengehörige Aktionen zusammen (Sitze, Klima, Laden, Türen …) und zeigen den Zustand
-  des Autos; Schieberegler senden erst beim Loslassen. 2 bis 6 Kacheln pro Reihe oder automatisch.
-- Dein Auto im Akkuring mit Ladelimit-Markierung und Ladeanimation, als drehbares 3D-Auto oder ruhige 2D-Seitenansicht,
-  mit Vollbild, Zoom und leuchtenden Punkten zum Antippen. Jede Aktion hat ihre eigene Animation.
-- Karosserien für Model 3, Model Y, Model S, Model X, Cybertruck und Roadster, mit eigener Farbe je Fahrzeug.
-- Tablet-Layout: das Auto links, die Kacheln rechts.
+#### Design, tiles and car view
 
-### Mehrere Fahrzeuge, Auto finden und Annäherung
+- Two designs, each light and dark: Neon and Material.
+- Tabs for Favorites, Car and Settings. Every tile can be moved, removed or added to the favorites (long press for edit
+  mode).
+- Multi tiles group related actions (seats, climate, charging, doors …) and show the state of the car; sliders only send
+  when you let go. 2 to 6 tiles per row or automatic.
+- Your car inside a battery ring with a charge limit marker and charging animation, as a rotatable 3D car or a calm 2D
+  side view, with fullscreen, zoom and glowing points to tap. Every action has its own animation.
+- Bodies for Model 3, Model Y, Model S, Model X, Cybertruck and Roadster, with a color per car.
+- Tablet layout: the car on the left, the tiles on the right.
 
-- Mehrere Fahrzeuge anlegen und zwischen ihnen wechseln.
-- Auto finden: Kompass zum zuletzt bekannten Parkplatz (Position beim letzten Bluetooth-Kontakt oder von Hand
-  gespeichert), Anzeige in Karten.
-- Entriegeln beim Herangehen (optional): einmal entriegeln, wenn du mit dem Handy auf das Auto zugehst, mit einstellbarer
-  Entfernung von etwa 2 bis 20 m. Ist das Handy gesperrt, fragt EV Trigger Flows vorher per Benachrichtigung.
+#### Several cars, find my car and approach
 
-### Automatisierung
+- Add several cars and switch between them.
+- Find my car: a compass to the last known parking spot (position at the last Bluetooth contact or saved by hand), or
+  show it in a map app.
+- Unlock on approach (optional): unlock once when you walk up to the car with your phone, with an adjustable distance of
+  about 2 to 20 m. If the phone is locked, EV Trigger Flows asks first with a notification.
 
-- Samsung Routinen (empfohlen): Routinen starten die App-Verknüpfungen von EV Trigger Flows.
-- Verknüpfungen auf dem Startbildschirm, App-Icon-Menü mit bis zu 4 Aktionen.
-- Widgets: Status, bis zu 8 Aktionen und Auto finden, jeweils Neon oder Material, hell oder dunkel.
-- Tasker und andere Apps über Broadcasts, optional mit Verzögerung; auf Wunsch sendet EV Trigger Flows nach jeder
-  Statusabfrage einen Status-Broadcast (standardmäßig aus).
-- EV Trigger Flows aktiv oder passiv schalten, auch per Routine: Automationen laufen nur im aktiven Zustand.
+#### Automation
 
-### NFC
+- Samsung Modes and Routines (recommended): routines start the app shortcuts of EV Trigger Flows.
+- Home screen shortcuts, app icon menu with up to 4 actions.
+- Widgets: status, up to 8 actions and find my car, each in Neon or Material, light or dark.
+- Tasker and other apps through broadcasts, optionally with a delay; if you want, EV Trigger Flows sends a status
+  broadcast after every read (off by default).
+- Switch EV Trigger Flows active or passive, also from a routine: automations only run while it is active.
 
-- NFC-Tags beschreiben: Tag antippen und die gewählte Aktion läuft. Jedes Tag hat ein eigenes Token, alle Tags lassen
-  sich auf einmal ungültig machen, kritische Aktionen von einem Tag fragen immer nach.
-- Handy als NFC-Schlüsselkarte am Kartenleser des Autos (wo das Handy Kartenemulation unterstützt), mit geführter
-  Einrichtung. Es antwortet nur, solange das Handy entsperrt ist.
+#### NFC
 
-### Wear OS
+- Write NFC tags: tap the tag and the chosen action runs. Every tag has its own token, all tags can be invalidated at
+  once, and critical actions from a tag always ask first.
+- Phone as an NFC key card at the car's card reader (where the phone supports card emulation), with guided setup. It
+  only answers while the phone is unlocked.
 
-- Eigene Uhr-App: große Kacheln auf dem ersten Bildschirm, Statuskarte, alle weiteren Aktionen als Liste,
-  Komplikationen für jedes Zifferblatt und eine Kachel für das Karussell.
-- Standardmäßig über das Handy; mit „Uhr koppeln“ bekommt die Uhr einen eigenen Schlüssel und steuert das Auto direkt
-  per Bluetooth, auch ohne Handy (Wear OS 4 oder neuer).
-- Uhr als NFC-Schlüsselkarte, Einrichtung vom Handy aus.
-- Kritische Aktionen brauchen auf der Uhr einen zweiten Tipp und laufen nie bei gesperrter Uhr.
-- Alles wird vom Handy aus eingerichtet und automatisch auf die Uhr übertragen.
+#### Wear OS
 
-### Sicherheit
+- A watch app of its own: large tiles on the first screen, a status card, all other actions as a list, complications for
+  any watch face and a tile for the carousel.
+- By default it works through the phone; with "Pair watch" the watch gets its own key and controls the car directly over
+  Bluetooth, even without the phone (Wear OS 4 or newer).
+- Watch as an NFC key card, set up from the phone.
+- Critical actions need a second tap on the watch and never run while the watch is locked.
+- Everything is set up on the phone and synced to the watch automatically.
 
-- Jede Anfrage wird vor dem Ausführen von einer zentralen Regel geprüft. Jede Aktion hat ihr eigenes Token, damit eine
-  Verknüpfung, ein Widget, eine Routine oder ein NFC-Tag nur genau die Aktion auslösen kann, für die sie gemacht wurde.
-- Kritische Aktionen (Entriegeln, Kofferraum, Frunk, Ladeklappe, Fenster lüften, Wächtermodus aus) fragen nach, außer
-  du erlaubst sie ausdrücklich; Apps ohne Token können sie nie auslösen.
-- Optional biometrische Sperre: Fingerabdruck oder Gesicht vor kritischen Aktionen.
+#### Security
 
-### Ausprobieren, Einrichtung und Hilfe
+- Every request is checked by one central rule before it runs. Every action has its own token, so a shortcut, a widget,
+  a routine or an NFC tag can only trigger the action it was made for.
+- Critical actions (unlock, trunk, frunk, charge port, vent windows, Sentry Mode off) ask first unless you explicitly
+  allow them; apps without a token can never trigger them.
+- Optional biometric lock: fingerprint or face before critical actions.
 
-- Demo-Modus: ein ausgedachtes, verbundenes Model Y zum Ausprobieren ohne Auto. Es wird nichts gesendet.
-- Anleitung und Einrichtung: zu jedem Thema die Schritte und Knöpfe, die direkt hinführen, mit Live-Status.
-- Einstellungen sichern: Export und Import für den Umzug auf ein anderes Handy (Fahrzeugschlüssel sind nicht in der
-  Datei und werden auf dem neuen Handy einmal neu angelernt).
-- Fehlerbericht teilen oder kopieren (die FIN wird gekürzt, Schlüssel und Tokens sind nicht enthalten).
-- Deutsch und Englisch, je nach Systemsprache. Open-Source-Lizenzen und Datenschutzerklärung in der App.
+#### Try it out, setup and help
 
-### Neu in dieser Version
+- Demo mode: a made-up, connected Model Y to try the app without a car. Nothing is sent.
+- Guide and setup: for every topic the steps and the buttons that take you there, with live status.
+- Back up your settings: export and import for moving to another phone (car keys are not in the file and are paired
+  once more on the new phone).
+- Share or copy a bug report (the VIN is shortened, keys and tokens are not included).
+- German and English, following the system language. Open source licenses and privacy policy are in the app.
 
-- Für Handy und Uhr gibt es jetzt je eine Datei für 64-Bit- (arm64-v8a) und 32-Bit-Geräte (armeabi-v7a). Für das
-  Handy gab es bisher nur eine 64-Bit-Datei.
-- Neue Versionsnummerierung ab 0.1.8 (vorher 1.0.x). Installierte Versionen lassen sich normalerweise direkt mit
-  dieser Version aktualisieren; sonst die alte App deinstallieren und diese Version neu installieren.
+#### New in this version
+
+- Phone and watch now each come as a 64-bit (arm64-v8a) and a 32-bit (armeabi-v7a) file. Until now the phone only had a
+  64-bit file.
+- New version numbers starting at 0.1.8 (before: 1.0.x). Installed versions can normally be updated directly with this
+  version; otherwise uninstall the old app and install this one.
+
+### Deutsch
+
+Starte Aktionen über Bluetooth, NFC oder deine Uhr. Viele Abläufe funktionieren auch ohne Internet. In den Einstellungen kannst du den Zugriff auf dein Fahrzeug steuern.

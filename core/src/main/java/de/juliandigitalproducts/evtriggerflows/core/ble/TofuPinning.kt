@@ -1,5 +1,6 @@
 package de.juliandigitalproducts.evtriggerflows.core.ble
 
+import androidx.core.content.edit
 import android.content.Context
 import android.content.SharedPreferences
 import de.juliandigitalproducts.evtriggerflows.core.Vin
@@ -43,7 +44,7 @@ object TofuPinning {
     prefs?.let { p ->
       val current = p.getStringSet(KEY, emptySet())?.toMutableSet() ?: mutableSetOf()
       if (current.add(key)) {
-        p.edit().putStringSet(KEY, current).apply()
+        p.edit { putStringSet(KEY, current) }
       }
     }
   }
@@ -56,13 +57,13 @@ object TofuPinning {
     prefs?.let { p ->
       val current = p.getStringSet(KEY, emptySet())?.toMutableSet() ?: mutableSetOf()
       if (current.removeAll { it.startsWith(prefix) }) {
-        p.edit().putStringSet(KEY, current).apply()
+        p.edit { putStringSet(KEY, current) }
       }
     }
   }
 
   fun clearForTest() {
     inMemoryPinned.clear()
-    prefs?.edit()?.clear()?.apply()
+    prefs?.edit { clear() }
   }
 }

@@ -1,5 +1,6 @@
 package de.juliandigitalproducts.evtriggerflows.wear
 
+import androidx.core.net.toUri
 import com.google.android.gms.wearable.MessageEvent
 import com.google.android.gms.wearable.WearableListenerService
 import kotlinx.coroutines.runBlocking
@@ -39,7 +40,7 @@ class PhoneWearListener : WearableListenerService() {
 
   /** Fallback when the watch couldn't open the assistant itself: open it here, or offer it as a notification. */
   private fun openWearPairing() {
-    val intent = android.content.Intent(android.content.Intent.ACTION_VIEW, android.net.Uri.parse(WearContract.DEEP_LINK_WEAR_PAIR))
+    val intent = android.content.Intent(android.content.Intent.ACTION_VIEW, WearContract.DEEP_LINK_WEAR_PAIR.toUri())
       .setClass(this, de.juliandigitalproducts.evtriggerflows.ui.MainActivity::class.java)
       .addFlags(android.content.Intent.FLAG_ACTIVITY_NEW_TASK)
     val started = de.juliandigitalproducts.evtriggerflows.automation.BackgroundLaunch.allowed(this) && runCatching { startActivity(intent) }.isSuccess

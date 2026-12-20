@@ -1,5 +1,6 @@
 package de.juliandigitalproducts.evtriggerflows.widget
 
+import androidx.core.graphics.createBitmap
 import android.graphics.Bitmap
 import android.graphics.Canvas
 import android.graphics.Paint
@@ -145,7 +146,7 @@ private val masks = HashMap<ImageVector, Bitmap>()
 private fun maskOf(icon: ImageVector): Bitmap = synchronized(masks) {
   masks.getOrPut(icon) {
     val sizePx = 72
-    val bitmap = Bitmap.createBitmap(sizePx, sizePx, Bitmap.Config.ARGB_8888)
+    val bitmap = createBitmap(sizePx, sizePx)
     val canvas = Canvas(bitmap)
     canvas.scale(sizePx / icon.viewportWidth, sizePx / icon.viewportHeight)
     val paint = Paint(Paint.ANTI_ALIAS_FLAG).apply { color = android.graphics.Color.WHITE; style = Paint.Style.FILL }

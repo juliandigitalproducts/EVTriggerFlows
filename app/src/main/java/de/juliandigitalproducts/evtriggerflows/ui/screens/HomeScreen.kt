@@ -1,5 +1,6 @@
 package de.juliandigitalproducts.evtriggerflows.ui.screens
 
+import androidx.compose.material.icons.automirrored.filled.AddToHomeScreen
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Row
@@ -23,7 +24,6 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.AddToHomeScreen
 import androidx.compose.material.icons.filled.Check
 import androidx.compose.material.icons.filled.DirectionsCar
 import androidx.compose.material.icons.filled.Edit
@@ -111,7 +111,7 @@ fun HomeScreen(vm: EvtfViewModel, state: EvtfUiState, onAddVehicle: () -> Unit =
               }
             } else {
               IconButton(onClick = { pinDialog = true }) {
-                Icon(Icons.Filled.AddToHomeScreen, contentDescription = stringResource(R.string.add_shortcut))
+                Icon(Icons.AutoMirrored.Filled.AddToHomeScreen, contentDescription = stringResource(R.string.add_shortcut))
               }
               GridQuickSwitchAction(
                 columnSetting = state.settings.tileColumns,

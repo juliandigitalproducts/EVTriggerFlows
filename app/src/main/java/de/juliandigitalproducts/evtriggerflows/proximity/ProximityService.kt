@@ -18,6 +18,7 @@ import android.content.pm.ServiceInfo
 import android.os.IBinder
 import androidx.core.app.NotificationCompat
 import androidx.core.content.ContextCompat
+import de.juliandigitalproducts.evtriggerflows.core.runBestEffort
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
@@ -115,7 +116,7 @@ class ProximityService : Service() {
         BleLog.add("proximity: scan failed error=$errorCode")
       }
     }
-    runCatching {
+    runBestEffort("start proximity scan") {
       scanner?.startScan(
         listOf(ScanFilter.Builder().setDeviceName(localName).build()),
         // Low power: walking up to the car takes seconds, a fast scan only costs battery all day long.
@@ -156,13 +157,13 @@ class ProximityService : Service() {
     }
     val gatt = probe
     if (gatt != null) {
-      runCatching { gatt.readRemoteRssi() }
+      runBestEffort("read Bluetooth signal") { gatt.readRemoteRssi() }
       return
     }
     probe = runCatching {
       device.connectGatt(this, false, object : BluetoothGattCallback() {
         override fun onConnectionStateChange(g: BluetoothGatt, status: Int, newState: Int) {
-          if (newState == BluetoothProfile.STATE_CONNECTED) runCatching { g.readRemoteRssi() }
+          if (newState == BluetoothProfile.STATE_CONNECTED) runBestEffort("read Bluetooth signal") { g.readRemoteRssi() }
           if (newState == BluetoothProfile.STATE_DISCONNECTED) scope.launch { closeProbe() }
         }
 
@@ -175,14 +176,14 @@ class ProximityService : Service() {
 
   @SuppressLint("MissingPermission")
   private fun closeProbe() {
-    probe?.let { runCatching { it.close() } }
+    probe?.let { runBestEffort("close proximity probe") { it.close() } }
     probe = null
   }
 
   @SuppressLint("MissingPermission")
   private fun stopWatching() {
     scanCallback?.let { cb ->
-      runCatching { (getSystemService(Context.BLUETOOTH_SERVICE) as BluetoothManager).adapter?.bluetoothLeScanner?.stopScan(cb) }
+      runBestEffort("stop proximity scan") { (getSystemService(Context.BLUETOOTH_SERVICE) as BluetoothManager).adapter?.bluetoothLeScanner?.stopScan(cb) }
     }
     scanCallback = null
     ticker?.cancel()
@@ -231,7 +232,7 @@ class ProximityService : Service() {
     fun sync(context: Context, settings: EvtfSettings, vehicle: Vehicle?) {
       val intent = Intent(context, ProximityService::class.java)
       if (shouldRun(settings, vehicle) && TeslaController.hasBlePermission(context) && BleTransport.hasLocationPermission(context)) {
-        runCatching { ContextCompat.startForegroundService(context, intent) }
+        runBestEffort("start proximity service") { ContextCompat.startForegroundService(context, intent) }
       } else {
         context.stopService(intent)
       }

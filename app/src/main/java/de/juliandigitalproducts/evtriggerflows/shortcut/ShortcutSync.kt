@@ -5,6 +5,7 @@ import android.content.Intent
 import androidx.core.content.pm.ShortcutInfoCompat
 import androidx.core.content.pm.ShortcutManagerCompat
 import androidx.core.graphics.drawable.IconCompat
+import de.juliandigitalproducts.evtriggerflows.core.runBestEffort
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
 import de.juliandigitalproducts.evtriggerflows.AppScope
@@ -38,8 +39,8 @@ object ShortcutSync {
         .take((maxPublished(app) - plain.size).coerceAtLeast(0))
         .mapIndexed { i, (id, value) -> build(app, presetShortcutId(id, value), id, value, secret, plain.size + i) }
       val dynamic = plain + presets
-      runCatching { ShortcutManagerCompat.setDynamicShortcuts(app, dynamic) }
-      runCatching {
+      runBestEffort("refresh shortcuts") { ShortcutManagerCompat.setDynamicShortcuts(app, dynamic) }
+      runBestEffort("refresh pinned shortcuts") {
         val pinned = ShortcutManagerCompat.getShortcuts(app, ShortcutManagerCompat.FLAG_MATCH_PINNED)
           .filter { it.id.startsWith(PIN_PREFIX) }
           .mapNotNull { info ->
@@ -84,13 +85,18 @@ object ShortcutSync {
     val store = EvtfStore.get(context)
     AppScope.background.launch {
       val info = build(context, "$PIN_PREFIX${actionId}_${System.currentTimeMillis()}", actionId, value, store.triggerToken())
-      runCatching { ShortcutManagerCompat.requestPinShortcut(context, info, null) }
+      runBestEffort("request pinned shortcut") { ShortcutManagerCompat.requestPinShortcut(context, info, null) }
     }
   }
 
-  /** A shortcut for the CREATE_SHORTCUT flow (Tasker, launchers, possibly Samsung Routines). */
-  suspend fun forCreateShortcut(context: Context, actionId: String, value: String?): ShortcutInfoCompat =
-    build(context, "$PIN_PREFIX${actionId}_${System.currentTimeMillis()}", actionId, value, EvtfStore.get(context).triggerToken())
+  /**
+   * A shortcut for the CREATE_SHORTCUT flow (Tasker, launchers, possibly Samsung Routines). It carries a grant token
+   * of its own for [callerPackage] (code review E1): bound to this action and value, revocable in Automation.
+   */
+  suspend fun forCreateShortcut(context: Context, actionId: String, value: String?, callerPackage: String?): ShortcutInfoCompat {
+    val token = EvtfStore.get(context).createGrant(callerPackage, actionId, value)
+    return build(context, "$PIN_PREFIX${actionId}_${System.currentTimeMillis()}", actionId, value, token = token)
+  }
 
   fun label(context: Context, actionId: String, value: String?): String {
     val base = when (actionId) {
@@ -109,13 +115,15 @@ object ShortcutSync {
   }
 
   /** [secret]: the install secret; the shortcut gets only the token of [actionId]. */
-  private fun build(context: Context, id: String, actionId: String, value: String?, secret: String, rank: Int = 0): ShortcutInfoCompat {
+  private fun build(
+    context: Context, id: String, actionId: String, value: String?, secret: String? = null, rank: Int = 0, token: String? = null,
+  ): ShortcutInfoCompat {
     val label = label(context, actionId, value)
     val intent = Intent(context, RunActionActivity::class.java).apply {
       action = IntentContract.ACTION_RUN
       putExtra(IntentContract.EXTRA_ACTION_ID, actionId)
       if (!value.isNullOrBlank()) putExtra(IntentContract.EXTRA_VALUE, value)
-      putExtra(IntentContract.EXTRA_TOKEN, ActionTokens.forAction(secret, actionId))
+      putExtra(IntentContract.EXTRA_TOKEN, token ?: ActionTokens.forAction(requireNotNull(secret), actionId))
     }
     return ShortcutInfoCompat.Builder(context, id)
       .setShortLabel(label.take(24))

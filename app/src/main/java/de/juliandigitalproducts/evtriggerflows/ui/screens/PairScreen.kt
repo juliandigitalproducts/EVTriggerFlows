@@ -56,6 +56,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.LifecycleResumeEffect
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import de.juliandigitalproducts.evtriggerflows.core.runBestEffort
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import de.juliandigitalproducts.evtriggerflows.BuildConfig
@@ -174,7 +175,7 @@ fun PairScreen(vm: EvtfViewModel, state: EvtfUiState, onBack: () -> Unit, onVehi
         title = stringResource(R.string.pair_check_location_on),
         hint = if (locationOn) null else stringResource(R.string.pair_location_on_why),
         actionLabel = stringResource(R.string.pair_action_bluetooth),
-        onAction = { runCatching { bluetoothLauncher.launch(Intent(Settings.ACTION_LOCATION_SOURCE_SETTINGS)) } },
+        onAction = { runBestEffort("open location settings") { bluetoothLauncher.launch(Intent(Settings.ACTION_LOCATION_SOURCE_SETTINGS)) } },
       )
       StatusRow(
         ok = bluetoothOn,
@@ -182,7 +183,7 @@ fun PairScreen(vm: EvtfViewModel, state: EvtfUiState, onBack: () -> Unit, onVehi
         actionLabel = stringResource(R.string.pair_action_bluetooth),
         onAction = {
           val intent = if (permissionOk) Intent(BluetoothAdapter.ACTION_REQUEST_ENABLE) else Intent(Settings.ACTION_BLUETOOTH_SETTINGS)
-          runCatching { bluetoothLauncher.launch(intent) }
+          runBestEffort("open Bluetooth settings") { bluetoothLauncher.launch(intent) }
         },
       )
 

@@ -2,7 +2,6 @@ package de.juliandigitalproducts.evtriggerflows.automation
 
 import android.content.Context
 import android.content.pm.ServiceInfo
-import android.os.Build
 import androidx.work.CoroutineWorker
 import androidx.work.ForegroundInfo
 import androidx.work.WorkerParameters
@@ -37,10 +36,6 @@ class ActionWorker(context: Context, params: WorkerParameters) : CoroutineWorker
 
   override suspend fun getForegroundInfo(): ForegroundInfo {
     val notification = Notifier.runningNotification(applicationContext)
-    return if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
-      ForegroundInfo(Notifier.NOTIF_RUNNING, notification, ServiceInfo.FOREGROUND_SERVICE_TYPE_CONNECTED_DEVICE)
-    } else {
-      ForegroundInfo(Notifier.NOTIF_RUNNING, notification)
-    }
+    return ForegroundInfo(Notifier.NOTIF_RUNNING, notification, ServiceInfo.FOREGROUND_SERVICE_TYPE_CONNECTED_DEVICE)
   }
 }

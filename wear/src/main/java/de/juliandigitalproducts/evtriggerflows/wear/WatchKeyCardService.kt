@@ -7,6 +7,7 @@ import android.content.pm.PackageManager
 import android.nfc.cardemulation.HostApduService
 import android.os.Bundle
 import de.juliandigitalproducts.evtriggerflows.core.nfc.KeyCardApdu
+import de.juliandigitalproducts.evtriggerflows.core.runBestEffort
 
 /**
  * The watch as a Tesla NFC key card (own key, separate from the watch's BLE key). Registered only while the user
@@ -26,7 +27,7 @@ class WatchKeyCardService : HostApduService() {
     fun apply(context: Context) {
       val wanted = if (WearPrefs.keyCard(context)) PackageManager.COMPONENT_ENABLED_STATE_ENABLED
       else PackageManager.COMPONENT_ENABLED_STATE_DISABLED
-      runCatching {
+      runBestEffort("toggle watch key card") {
         context.packageManager.setComponentEnabledSetting(
           ComponentName(context, WatchKeyCardService::class.java),
           wanted,

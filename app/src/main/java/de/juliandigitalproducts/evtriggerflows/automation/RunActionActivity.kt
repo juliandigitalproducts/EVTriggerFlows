@@ -59,7 +59,7 @@ class RunActionActivity : ComponentActivity() {
 
     lifecycleScope.launch {
       val store = EvtfStore.get(this@RunActionActivity)
-      val source = store.resolveSource(actionId, extraToken, uriToken)
+      val source = store.resolveSource(actionId, extraToken, uriToken, value)
 
       if (actionId == IntentContract.ACTION_ID_SET_ACTIVE || actionId == IntentContract.ACTION_ID_SET_PASSIVE) {
         setActive(store, source, actionId == IntentContract.ACTION_ID_SET_ACTIVE)

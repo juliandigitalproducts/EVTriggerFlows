@@ -1,5 +1,6 @@
 package de.juliandigitalproducts.evtriggerflows.wear
 
+import androidx.core.content.edit
 import android.content.Context
 
 /** Small persistent store for the watch: the VIN synced from the phone and the direct-control preference. */
@@ -17,20 +18,23 @@ object WearPrefs {
   fun vehicleName(context: Context): String = prefs(context).getString(KEY_VEHICLE, "").orEmpty()
 
   fun setVehicle(context: Context, vin: String, name: String) {
-    prefs(context).edit().putString(KEY_VIN, vin).putString(KEY_VEHICLE, name).apply()
+    prefs(context).edit {
+      putString(KEY_VIN, vin)
+      putString(KEY_VEHICLE, name)
+    }
   }
 
   fun directMode(context: Context): Boolean = prefs(context).getBoolean(KEY_DIRECT, false)
 
   fun setDirectMode(context: Context, value: Boolean) {
-    prefs(context).edit().putBoolean(KEY_DIRECT, value).apply()
+    prefs(context).edit { putBoolean(KEY_DIRECT, value) }
   }
 
   /** The watch answers the car's card reader as an NFC key card. */
   fun keyCard(context: Context): Boolean = prefs(context).getBoolean(KEY_KEYCARD, false)
 
   fun setKeyCard(context: Context, value: Boolean) {
-    prefs(context).edit().putBoolean(KEY_KEYCARD, value).apply()
+    prefs(context).edit { putBoolean(KEY_KEYCARD, value) }
     WatchKeyCardService.apply(context)
   }
 }

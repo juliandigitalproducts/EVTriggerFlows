@@ -1,5 +1,6 @@
 package de.juliandigitalproducts.evtriggerflows.ui.screens
 
+import androidx.core.net.toUri
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -24,7 +25,7 @@ import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.ExposedDropdownMenuBox
 import androidx.compose.material3.ExposedDropdownMenuDefaults
 import androidx.compose.material3.FilterChip
-import androidx.compose.material3.MenuAnchorType
+import androidx.compose.material3.ExposedDropdownMenuAnchorType
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -32,10 +33,13 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import de.juliandigitalproducts.evtriggerflows.action.ActionInfo
 import de.juliandigitalproducts.evtriggerflows.core.WearContract
+import de.juliandigitalproducts.evtriggerflows.core.runBestEffort
 import de.juliandigitalproducts.evtriggerflows.ui.components.iconFor
 import kotlinx.coroutines.launch
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import de.juliandigitalproducts.evtriggerflows.R
@@ -157,7 +161,7 @@ private fun WatchComplicationSection(ids: List<String>, choices: List<EvtfAction
         leadingIcon = { selected?.let { Icon(iconFor(it), contentDescription = null) } },
         trailingIcon = { ExposedDropdownMenuDefaults.TrailingIcon(open) },
         singleLine = true,
-        modifier = Modifier.fillMaxWidth().menuAnchor(MenuAnchorType.PrimaryNotEditable),
+        modifier = Modifier.fillMaxWidth().menuAnchor(ExposedDropdownMenuAnchorType.PrimaryNotEditable),
       )
       ExposedDropdownMenu(expanded = open, onDismissRequest = { open = false }) {
         choices.forEach { action ->
@@ -212,10 +216,10 @@ private fun WatchSetupHint() {
       }
       androidx.compose.material3.Button(
         onClick = {
-          runCatching {
+          runBestEffort("open watch installer") {
             context.startActivity(
               // The Play build installs the watch app from Google Play, never from an APK download.
-              android.content.Intent(android.content.Intent.ACTION_VIEW, android.net.Uri.parse(if (de.juliandigitalproducts.evtriggerflows.BuildConfig.PLAY_STORE) "market://details?id=${context.packageName}" else RELEASES_URL))
+              android.content.Intent(android.content.Intent.ACTION_VIEW, (if (de.juliandigitalproducts.evtriggerflows.BuildConfig.PLAY_STORE) "market://details?id=${context.packageName}" else RELEASES_URL).toUri())
                 .addFlags(android.content.Intent.FLAG_ACTIVITY_NEW_TASK),
             )
           }
@@ -236,7 +240,11 @@ private fun WatchFeatureCard(title: String, text: String, onOpen: () -> Unit) {
         Text(title, style = MaterialTheme.typography.titleSmall)
         Text(text, style = MaterialTheme.typography.bodySmall, modifier = Modifier.padding(top = 4.dp))
       }
-      androidx.compose.material3.Button(onClick = onOpen, modifier = Modifier.padding(start = 10.dp)) {
+      val startLabel = stringResource(R.string.watch_start_assistant, title)
+      androidx.compose.material3.Button(
+        onClick = onOpen,
+        modifier = Modifier.padding(start = 10.dp).semantics { contentDescription = startLabel },
+      ) {
         Text(stringResource(R.string.pair_open_assistant_short))
       }
     }

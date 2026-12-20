@@ -17,6 +17,7 @@
 
     <application
         android:allowBackup="false"
+        android:fullBackupContent="false"
         android:dataExtractionRules="@xml/data_extraction_rules"
         android:icon="@mipmap/ic_launcher"
         android:label="@string/app_name"
@@ -61,8 +62,10 @@
             </intent-filter>
             <intent-filter>
                 <action android:name="com.google.android.gms.wearable.DATA_CHANGED" />
-                <data android:scheme="wear" android:host="*" android:pathPrefix="/evtf/config" />
-                <data android:scheme="wear" android:host="*" android:pathPrefix="/evtf/status" />
+                <data android:scheme="wear" />
+                <data android:host="*" />
+                <data android:pathPrefix="/evtf/config" />
+                <data android:pathPrefix="/evtf/status" />
             </intent-filter>
         </service>
 
@@ -103,6 +106,7 @@
         <!-- Runs the action of a watch-face complication (critical ones after a confirming tap). -->
         <activity
             android:name=".ComplicationActionActivity"
+            android:noHistory="true"
             android:exported="false"
             android:taskAffinity=""
             android:excludeFromRecents="true"

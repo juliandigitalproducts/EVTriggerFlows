@@ -1,5 +1,9 @@
 package de.juliandigitalproducts.evtriggerflows.wear
 
+import androidx.compose.material.icons.automirrored.filled.VolumeUp
+import androidx.compose.material.icons.automirrored.filled.VolumeDown
+import androidx.compose.material.icons.automirrored.filled.OpenInNew
+import androidx.core.graphics.createBitmap
 import android.graphics.Bitmap
 import android.graphics.Canvas
 import android.graphics.Paint
@@ -10,7 +14,6 @@ import androidx.compose.material.icons.filled.Power
 import androidx.compose.material.icons.filled.Person
 import androidx.compose.material.icons.filled.AirlineSeatReclineNormal
 import androidx.compose.material.icons.filled.Speaker
-import androidx.compose.material.icons.filled.VolumeDown
 import androidx.compose.material.icons.filled.AcUnit
 import androidx.compose.material.icons.filled.Air
 import androidx.compose.material.icons.filled.Bolt
@@ -27,7 +30,6 @@ import androidx.compose.material.icons.filled.Map
 import androidx.compose.material.icons.filled.Masks
 import androidx.compose.material.icons.filled.Navigation
 import androidx.compose.material.icons.filled.Nightlight
-import androidx.compose.material.icons.filled.OpenInNew
 import androidx.compose.material.icons.filled.Pets
 import androidx.compose.material.icons.filled.PlayArrow
 import androidx.compose.material.icons.filled.PowerSettingsNew
@@ -37,7 +39,6 @@ import androidx.compose.material.icons.filled.SkipNext
 import androidx.compose.material.icons.filled.SkipPrevious
 import androidx.compose.material.icons.filled.Thermostat
 import androidx.compose.material.icons.filled.Tune
-import androidx.compose.material.icons.filled.VolumeUp
 import androidx.compose.material.icons.filled.WbSunny
 import androidx.compose.material.icons.filled.Window
 import androidx.compose.ui.graphics.asAndroidPath
@@ -55,7 +56,7 @@ fun iconForId(id: String): ImageVector = EvtfAction.fromId(id)?.let { iconFor(it
  * tints the image itself).
  */
 fun ImageVector.toIcon(sizePx: Int = 96): Icon {
-  val bitmap = Bitmap.createBitmap(sizePx, sizePx, Bitmap.Config.ARGB_8888)
+  val bitmap = createBitmap(sizePx, sizePx)
   val canvas = Canvas(bitmap)
   canvas.scale(sizePx / viewportWidth, sizePx / viewportHeight)
   val paint = Paint(Paint.ANTI_ALIAS_FLAG).apply { color = android.graphics.Color.WHITE }
@@ -77,7 +78,7 @@ fun ImageVector.toIcon(sizePx: Int = 96): Icon {
 }
 
 private fun iconFor(action: EvtfAction): ImageVector = when (action) {
-  EvtfAction.OPEN_TESLA_APP -> Icons.Filled.OpenInNew
+  EvtfAction.OPEN_TESLA_APP -> Icons.AutoMirrored.Filled.OpenInNew
   EvtfAction.OPEN_CHARGING -> Icons.Filled.EvStation
   EvtfAction.OPEN_CLIMATE -> Icons.Filled.Thermostat
   EvtfAction.OPEN_CONTROLS -> Icons.Filled.Tune
@@ -104,7 +105,7 @@ private fun iconFor(action: EvtfAction): ImageVector = when (action) {
   EvtfAction.FRUNK -> Icons.Filled.Inventory2
   EvtfAction.VENT_WINDOWS -> Icons.Filled.Air
   EvtfAction.CLOSE_WINDOWS -> Icons.Filled.Window
-  EvtfAction.HONK -> Icons.Filled.VolumeUp
+  EvtfAction.HONK -> Icons.AutoMirrored.Filled.VolumeUp
   EvtfAction.FLASH_LIGHTS -> Icons.Filled.FlashOn
   EvtfAction.SENTRY_ON -> Icons.Filled.Security
   EvtfAction.SENTRY_OFF -> Icons.Filled.Security
@@ -129,8 +130,8 @@ private fun iconFor(action: EvtfAction): ImageVector = when (action) {
   EvtfAction.SEAT_HEATER_REAR_CENTER, EvtfAction.SEAT_HEATER_REAR_RIGHT -> Icons.Filled.AirlineSeatReclineNormal
   EvtfAction.SEAT_COOLER_FRONT_LEFT, EvtfAction.SEAT_COOLER_FRONT_RIGHT -> Icons.Filled.AcUnit
   EvtfAction.SET_VOLUME -> Icons.Filled.Speaker
-  EvtfAction.VOLUME_UP -> Icons.Filled.VolumeUp
-  EvtfAction.VOLUME_DOWN -> Icons.Filled.VolumeDown
+  EvtfAction.VOLUME_UP -> Icons.AutoMirrored.Filled.VolumeUp
+  EvtfAction.VOLUME_DOWN -> Icons.AutoMirrored.Filled.VolumeDown
   EvtfAction.SET_TEMPERATURE_DRIVER, EvtfAction.SET_TEMPERATURE_PASSENGER -> Icons.Filled.Thermostat
   EvtfAction.OVERHEAT_PROTECTION_FAN_ONLY -> Icons.Filled.Air
   EvtfAction.SEAT_AUTO_FRONT_LEFT, EvtfAction.SEAT_AUTO_FRONT_RIGHT -> Icons.Filled.AirlineSeatReclineNormal

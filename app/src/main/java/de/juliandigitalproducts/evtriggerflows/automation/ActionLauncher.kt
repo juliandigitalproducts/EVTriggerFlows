@@ -19,6 +19,12 @@ import java.util.concurrent.TimeUnit
 object ActionLauncher {
   const val MAX_DELAY_MS = 6 * 60 * 60 * 1000L
 
+  /** At most this many delayed requests wait at a time (code review E3: the delay was capped, the count was not). */
+  const val MAX_PENDING_SCHEDULED = 20
+
+  /** Tag of delayed requests only. */
+  private const val SCHEDULED_TAG = "evtf-scheduled"
+
   /**
    * Runs [request] now. BLE actions go to the foreground service (allowed while an EV Trigger Flows activity is visible
    * or for exempt callers); when Android refuses that, an expedited worker runs the command instead.
@@ -51,7 +57,22 @@ object ActionLauncher {
 
   /** Runs [request] after [delayMs] (approximately: Android may batch background work). */
   fun schedule(context: Context, request: ActionRequest, delayMs: Long) {
-    enqueue(context, request, delayMs.coerceIn(0, MAX_DELAY_MS))
+    val app = context.applicationContext
+    val delay = delayMs.coerceIn(0, MAX_DELAY_MS)
+    AppScope.background.launch {
+      val wm = WorkManager.getInstance(app)
+      // The same request (action, value, vehicle, trust) again replaces the waiting one instead of piling up.
+      val name = SCHEDULED_TAG + ":" + listOf(request.actionId, request.value.orEmpty(), request.vehicleId.orEmpty(), request.source.name)
+        .joinToString("\u0000").hashCode().toUInt().toString(16)
+      val waiting = runCatching { wm.getWorkInfosByTag(SCHEDULED_TAG).get() }.getOrDefault(emptyList())
+        .filter { !it.state.isFinished }
+      val replaces = waiting.any { name in it.tags }
+      if (!replaces && waiting.size >= MAX_PENDING_SCHEDULED) {
+        Notifier.needsSetup(app, app.getString(R.string.scheduled_too_many, MAX_PENDING_SCHEDULED))
+        return@launch
+      }
+      wm.enqueueUniqueWork(name, androidx.work.ExistingWorkPolicy.REPLACE, buildRequest(request, delay, extraTags = listOf(SCHEDULED_TAG, name)))
+    }
   }
 
   /** Runs [request] as expedited background work (fallback when the foreground service cannot start). */
@@ -61,18 +82,23 @@ object ActionLauncher {
   const val WORK_TAG = "evtf-action"
 
   private fun enqueue(context: Context, request: ActionRequest, delayMs: Long) {
+    // Every request is its own work item (a unique name per call made enqueueUniqueWork pointless, code review A33).
+    WorkManager.getInstance(context).enqueue(buildRequest(request, delayMs))
+  }
+
+  private fun buildRequest(request: ActionRequest, delayMs: Long, extraTags: List<String> = emptyList()): androidx.work.OneTimeWorkRequest {
     val data = androidx.work.Data.Builder().putAll(request.toData()).apply {
       // Immediate requests remember when they were asked for; one that only gets to run much later (no expedited
       // quota left) is dropped. Scheduled ones are approximate by design and keep running late.
       if (delayMs == 0L) putLong(ActionWorker.KEY_DUE_AT, System.currentTimeMillis())
     }.build()
     val builder = OneTimeWorkRequestBuilder<ActionWorker>().setInputData(data).addTag(WORK_TAG)
+    extraTags.forEach { builder.addTag(it) }
     if (delayMs > 0) {
       builder.setInitialDelay(delayMs, TimeUnit.MILLISECONDS)
     } else {
       builder.setExpedited(OutOfQuotaPolicy.RUN_AS_NON_EXPEDITED_WORK_REQUEST)
     }
-    // Every request is its own work item (a unique name per call made enqueueUniqueWork pointless, code review A33).
-    WorkManager.getInstance(context).enqueue(builder.build())
+    return builder.build()
   }
 }

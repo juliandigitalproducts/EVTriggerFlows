@@ -31,6 +31,7 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.material3.TopAppBar
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
@@ -54,6 +55,7 @@ import de.juliandigitalproducts.evtriggerflows.core.ActionPolicy
 import de.juliandigitalproducts.evtriggerflows.core.EvtfAction
 import de.juliandigitalproducts.evtriggerflows.core.EvtfCategory
 import de.juliandigitalproducts.evtriggerflows.core.IntentContract
+import de.juliandigitalproducts.evtriggerflows.core.runBestEffort
 import de.juliandigitalproducts.evtriggerflows.shortcut.ShortcutSync
 import de.juliandigitalproducts.evtriggerflows.data.EvtfStore
 import de.juliandigitalproducts.evtriggerflows.ui.EvtfUiState
@@ -139,7 +141,7 @@ fun AutomationScreen(vm: EvtfViewModel, state: EvtfUiState, onBack: () -> Unit) 
                 notifyLauncher.launch(Manifest.permission.POST_NOTIFICATIONS)
               }
               // Android 12/12L or "don't ask again": the dialog would not appear, the settings page does.
-              NotificationRequest.APP_SETTINGS -> runCatching { context.startActivity(PermissionState.notificationSettingsIntent(context)) }
+              NotificationRequest.APP_SETTINGS -> runBestEffort("open notification settings") { context.startActivity(PermissionState.notificationSettingsIntent(context)) }
             }
           },
           modifier = Modifier.testTag(TAG_ALLOW_NOTIFICATIONS),
@@ -186,6 +188,21 @@ fun AutomationScreen(vm: EvtfViewModel, state: EvtfUiState, onBack: () -> Unit) 
       HorizontalDivider()
       Toggle(stringResource(R.string.automation_status_broadcast), stringResource(R.string.automation_status_broadcast_desc), s.statusBroadcast) {
         vm.updateSettings { it.copy(statusBroadcast = !it.statusBroadcast) }
+      }
+
+      HorizontalDivider()
+      Title(stringResource(R.string.automation_grants_title))
+      Hint(stringResource(R.string.automation_grants_desc))
+      val grants by vm.grants.collectAsState(initial = emptyList())
+      if (grants.isEmpty()) Hint(stringResource(R.string.automation_grants_empty))
+      grants.forEach { grant ->
+        Row(verticalAlignment = androidx.compose.ui.Alignment.CenterVertically) {
+          Column(Modifier.weight(1f)) {
+            Text(ShortcutSync.label(context, grant.actionId, grant.value.ifBlank { null }))
+            Hint(grant.packageName.ifBlank { stringResource(R.string.create_shortcut_unknown_app) })
+          }
+          TextButton(onClick = { vm.revokeGrant(grant.id) }) { Text(stringResource(R.string.automation_grant_revoke)) }
+        }
       }
 
       HorizontalDivider()

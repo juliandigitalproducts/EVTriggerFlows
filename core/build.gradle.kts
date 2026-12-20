@@ -10,7 +10,6 @@ android {
 
   defaultConfig {
     minSdk = 30
-    ndk { abiFilters += listOf("arm64-v8a") }
     consumerProguardFiles("consumer-rules.pro")
   }
 

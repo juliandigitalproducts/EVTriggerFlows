@@ -1,6 +1,7 @@
 package de.juliandigitalproducts.evtriggerflows.core.nfc
 
 import android.content.Context
+import de.juliandigitalproducts.evtriggerflows.core.runBestEffort
 import java.io.File
 import java.text.SimpleDateFormat
 import java.util.Date
@@ -37,7 +38,7 @@ object NfcLog {
     // The card reader waits for answers: write the file off the calling thread.
     val text = next.joinToString("\n")
     val target = file(context)
-    writer.execute { runCatching { target.writeText(text) } }
+    writer.execute { runBestEffort("write NFC log") { target.writeText(text) } }
   }
 
   /** Reads the log file in the background, so the first [add] during a card exchange does not touch the disk. */
@@ -53,7 +54,7 @@ object NfcLog {
   @Synchronized
   fun clear(context: Context) {
     _lines.value = emptyList()
-    runCatching { file(context).delete() }
+    runBestEffort("clear NFC log") { file(context).delete() }
   }
 
   fun text(context: Context): String = lines(context).value.orEmpty().joinToString("\n")

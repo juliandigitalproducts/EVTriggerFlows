@@ -4,7 +4,7 @@
 Google's tile preview checklist: 400 x 400 px, round, solid black background, current tile design, app icon at the
 top, localized. Draws the same layout as EvtfTileService.layout(): icon, app name, one "open" chip.
 
-Usage: python3 tools/tile-preview.py   (writes wear/src/main/res/drawable{,-de}-nodpi/tile_preview.png)
+Usage: python3 tools/tile-preview.py   (writes wear/src/main/res/drawable{,-de}-nodpi/tile_preview_content.png)
 """
 from pathlib import Path
 
@@ -65,7 +65,7 @@ def render(label):
 
 
 for folder, label in LABELS.items():
-    out = ROOT / "wear/src/main/res" / folder / "tile_preview.png"
+    out = ROOT / "wear/src/main/res" / folder / "tile_preview_content.png"
     out.parent.mkdir(parents=True, exist_ok=True)
     render(label).save(out, optimize=True)
     print(out.relative_to(ROOT))

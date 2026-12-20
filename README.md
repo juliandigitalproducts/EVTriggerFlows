@@ -162,25 +162,13 @@ The language follows the system (English & German).
   internal testing, see below.
 
 All release builds are signed with the same release key, so new versions install as an update over the old one.
-Signierschlüssel liegen in der internen Schlüsselablage (Einrichtungsassistent, nur Administratoren); die
-Android-Release-Schlüssel stammen vom Neustart am 12.11.2026 (Deskflow: seit 1.1.0 unverändert) und bleiben gleich;
-der minisign-Schlüssel ist seit 30.11.2026 neu.
+The signing keys are kept in an internal key store (administrators only). The Android release keys date from
+12 November 2026 (Deskflow: unchanged since 1.1.0) and stay the same; the minisign key has been new since 30 November 2026.
 Source code: [git.juliandigitalproducts.de/jdaniels/EVTriggerFlows](https://git.juliandigitalproducts.de/jdaniels/EVTriggerFlows)
 
 Building, tests, CI and signing are described in [docs/BUILD.md](docs/BUILD.md).
 
-## Als Tester mitmachen (Google Play, interner Test)
-
-1. Schick eine E-Mail an [juliandigitalproducts+beta@gmail.com](mailto:juliandigitalproducts+beta@gmail.com) mit der Adresse deines Google-Kontos, das du im Play Store nutzt. Julian trägt dich in die Testerliste ein.
-2. Wenn du eingetragen bist, öffne mit genau diesem Google-Konto den Teilnahme-Link und tippe auf „Tester werden“:
-   - Handy: https://play.google.com/apps/internaltest/4700908852362636296
-   - Uhr (Wear OS, optional): https://play.google.com/apps/internaltest/4699692142762427331
-3. Installiere die App über den Link auf der Teilnahmeseite oder über https://play.google.com/store/apps/details?id=de.juliandigitalproducts.evtriggerflows. Im Play Store muss dasselbe Konto aktiv sein. Bis die App auftaucht, können ein paar Minuten vergehen.
-4. Die Uhr-App installierst du über den Play Store auf der Uhr oder über „Auf Uhr installieren“ auf dem Handy.
-
-Hinweis: Solange Google die App noch nicht geprüft hat, erscheint sie im Play Store unter dem vorläufigen Namen „de.juliandigitalproducts.evtriggerflows (unreviewed)“, ohne Icon und mit fast leerer Store-Seite. Das ist normal.
-
-### Join as a tester (English)
+## Join as a tester (Google Play, internal test)
 
 Email [juliandigitalproducts+beta@gmail.com](mailto:juliandigitalproducts+beta@gmail.com) with the
 Google account you use in the Play Store. Once you're added, open the opt‑in link with that account
@@ -190,6 +178,17 @@ and tap "Become a tester" —
 the [store page](https://play.google.com/store/apps/details?id=de.juliandigitalproducts.evtriggerflows).
 Until Google has reviewed the app, it shows up as "de.juliandigitalproducts.evtriggerflows (unreviewed)"
 without an icon. That's expected.
+
+### Auf Deutsch: Als Tester mitmachen (Google Play, interner Test)
+
+1. Schick eine E-Mail an [juliandigitalproducts+beta@gmail.com](mailto:juliandigitalproducts+beta@gmail.com) mit der Adresse deines Google-Kontos, das du im Play Store nutzt. Julian trägt dich in die Testerliste ein.
+2. Wenn du eingetragen bist, öffne mit genau diesem Google-Konto den Teilnahme-Link und tippe auf „Tester werden“:
+   - Handy: https://play.google.com/apps/internaltest/4700908852362636296
+   - Uhr (Wear OS, optional): https://play.google.com/apps/internaltest/4699692142762427331
+3. Installiere die App über den Link auf der Teilnahmeseite oder über https://play.google.com/store/apps/details?id=de.juliandigitalproducts.evtriggerflows. Im Play Store muss dasselbe Konto aktiv sein. Bis die App auftaucht, können ein paar Minuten vergehen.
+4. Die Uhr-App installierst du über den Play Store auf der Uhr oder über „Auf Uhr installieren“ auf dem Handy.
+
+Hinweis: Solange Google die App noch nicht geprüft hat, erscheint sie im Play Store unter dem vorläufigen Namen „de.juliandigitalproducts.evtriggerflows (unreviewed)“, ohne Icon und mit fast leerer Store-Seite. Das ist normal.
 
 ## Support the project
 

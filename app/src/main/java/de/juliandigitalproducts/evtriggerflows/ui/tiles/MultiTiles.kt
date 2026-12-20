@@ -1,5 +1,7 @@
 package de.juliandigitalproducts.evtriggerflows.ui.tiles
 
+import androidx.compose.material.icons.automirrored.filled.VolumeUp
+import androidx.compose.material.icons.automirrored.filled.VolumeDown
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
@@ -36,8 +38,6 @@ import androidx.compose.material.icons.filled.Security
 import androidx.compose.material.icons.filled.SkipNext
 import androidx.compose.material.icons.filled.SkipPrevious
 import androidx.compose.material.icons.filled.Thermostat
-import androidx.compose.material.icons.filled.VolumeDown
-import androidx.compose.material.icons.filled.VolumeUp
 import androidx.compose.material.icons.filled.Window
 import androidx.compose.material.icons.filled.Person
 import androidx.compose.material.icons.filled.Power
@@ -163,7 +163,7 @@ fun MultiTileView(
           } else {
             listOf(SeatLevel(EvtfAction.SEAT_HEATER_FRONT_LEFT, R.string.seat_fl, s?.seatHeatFrontLeft), SeatLevel(EvtfAction.SEAT_HEATER_FRONT_RIGHT, R.string.seat_fr, s?.seatHeatFrontRight))
           }
-          val rear = if (!cool && (!known || listOf(s?.seatHeatRearLeft, s?.seatHeatRearCenter, s?.seatHeatRearRight).any { it != null })) {
+          val rear = if (!cool && (!known || listOf(s.seatHeatRearLeft, s.seatHeatRearCenter, s.seatHeatRearRight).any { it != null })) {
             listOf(
               SeatLevel(EvtfAction.SEAT_HEATER_REAR_LEFT, R.string.seat_rl, s?.seatHeatRearLeft),
               SeatLevel(EvtfAction.SEAT_HEATER_REAR_CENTER, R.string.seat_rc, s?.seatHeatRearCenter),
@@ -229,7 +229,7 @@ fun MultiTileView(
           val volume = s?.volume
           TileHeader(tile.icon, label, compact = compact)
           Row(Modifier.weight(1f).fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(5.dp)) {
-            Btn(Icons.Filled.VolumeDown, null, false, on, haptics, Modifier.weight(.8f).fillMaxHeight()) { run(EvtfAction.VOLUME_DOWN) }
+            Btn(Icons.AutoMirrored.Filled.VolumeDown, null, false, on, haptics, weight = .8f) { run(EvtfAction.VOLUME_DOWN) }
             DragFader(
               value = volume ?: max / 2,
               range = 0f..max,
@@ -240,7 +240,7 @@ fun MultiTileView(
               modifier = Modifier.weight(1.4f).fillMaxHeight(),
               haptics = haptics,
             )
-            Btn(Icons.Filled.VolumeUp, null, false, on, haptics, Modifier.weight(.8f).fillMaxHeight()) { run(EvtfAction.VOLUME_UP) }
+            Btn(Icons.AutoMirrored.Filled.VolumeUp, null, false, on, haptics, weight = .8f) { run(EvtfAction.VOLUME_UP) }
           }
         }
         MultiTile.MEDIA -> {
@@ -307,11 +307,11 @@ private fun RowScope.Btn(
   active: Boolean,
   enabled: Boolean,
   haptics: Boolean,
-  modifier: Modifier = Modifier.weight(1f).fillMaxHeight(),
+  weight: Float = 1f,
   critical: Boolean = false,
   onClick: () -> Unit,
 ) {
-  TileButton(icon, label, active, enabled, onClick, modifier, critical = critical, haptics = haptics)
+  TileButton(icon, label, active, enabled, onClick, Modifier.weight(weight).fillMaxHeight(), critical = critical, haptics = haptics)
 }
 
 @Composable
@@ -558,7 +558,7 @@ private fun ColumnScope.ChargingBody(
   val palette = EvtfColors.current
   val charging = s?.charging == true
   val status = when {
-    charging && (s?.chargingPowerKw ?: 0) > 0 -> stringResource(R.string.st_charging_kw, s!!.chargingPowerKw)
+    charging && s.chargingPowerKw > 0 -> stringResource(R.string.st_charging_kw, s.chargingPowerKw)
     charging -> stringResource(R.string.st_charging)
     s?.pluggedIn == true -> stringResource(R.string.st_plugged)
     else -> null
@@ -584,13 +584,13 @@ private fun ColumnScope.ChargingBody(
           )
         }
         val sub = when {
-          charging && (s?.minutesToFull ?: 0) > 0 -> stringResource(R.string.st_full_in, formatMinutes(s!!.minutesToFull))
+          charging && s.minutesToFull > 0 -> stringResource(R.string.st_full_in, formatMinutes(s.minutesToFull))
           s?.chargeLimit != null -> stringResource(R.string.st_limit, s.chargeLimit!!)
           else -> null
         }
         if (sub != null) Text(sub, fontSize = 10.sp, color = palette.muted, maxLines = 1, overflow = TextOverflow.Ellipsis)
-        if (charging && (s?.chargeEnergyAddedKwh ?: 0f) > 0f) {
-          Text("+" + formatKwh(s!!.chargeEnergyAddedKwh), fontSize = 10.sp, color = palette.success, maxLines = 1, fontWeight = FontWeight.SemiBold)
+        if (charging && s.chargeEnergyAddedKwh > 0f) {
+          Text("+" + formatKwh(s.chargeEnergyAddedKwh), fontSize = 10.sp, color = palette.success, maxLines = 1, fontWeight = FontWeight.SemiBold)
         }
       }
       TileButton(

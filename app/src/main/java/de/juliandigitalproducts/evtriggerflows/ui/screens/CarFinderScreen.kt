@@ -1,12 +1,12 @@
 package de.juliandigitalproducts.evtriggerflows.ui.screens
 
+import androidx.core.net.toUri
 import android.annotation.SuppressLint
 import android.content.Context
 import android.content.Intent
 import android.location.Location
 import android.location.LocationListener
 import android.location.LocationManager
-import android.net.Uri
 import android.os.Looper
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
@@ -60,6 +60,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
+import de.juliandigitalproducts.evtriggerflows.core.runBestEffort
 import kotlinx.coroutines.launch
 import de.juliandigitalproducts.evtriggerflows.R
 import de.juliandigitalproducts.evtriggerflows.geo.CarFinder
@@ -150,8 +151,8 @@ fun CarFinderScreen(state: EvtfUiState, onBack: () -> Unit) {
           textAlign = TextAlign.Center,
         )
         OutlinedButton(onClick = {
-          val uri = Uri.parse("geo:${car.latitude},${car.longitude}?q=${car.latitude},${car.longitude}(Tesla)")
-          runCatching { context.startActivity(Intent(Intent.ACTION_VIEW, uri)) }
+          val uri = "geo:${car.latitude},${car.longitude}?q=${car.latitude},${car.longitude}(Tesla)".toUri()
+          runBestEffort("open navigation") { context.startActivity(Intent(Intent.ACTION_VIEW, uri)) }
         }) {
           Icon(Icons.Filled.Map, contentDescription = null)
           Text(stringResource(R.string.finder_open_map), modifier = Modifier.padding(start = 8.dp))
@@ -164,7 +165,7 @@ fun CarFinderScreen(state: EvtfUiState, onBack: () -> Unit) {
             EvtfStore.get(context).updateSettings {
               it.copy(carLat = here.latitude, carLng = here.longitude, carLocAt = System.currentTimeMillis())
             }
-            runCatching { CarFinderWidget().updateAll(context) }
+            runBestEffort("refresh finder widget") { CarFinderWidget().updateAll(context) }
           }
         }) {
           Icon(Icons.Filled.MyLocation, contentDescription = null)
@@ -254,10 +255,10 @@ private fun rememberLiveLocation(context: Context, hasPermission: Boolean): Loca
       listOf(LocationManager.GPS_PROVIDER, LocationManager.NETWORK_PROVIDER)
         .filter { runCatching { lm.isProviderEnabled(it) }.getOrDefault(false) }
         .forEach { provider ->
-          runCatching { lm.requestLocationUpdates(provider, 1_000L, 1f, listener, Looper.getMainLooper()) }
+          runBestEffort("request location updates") { lm.requestLocationUpdates(provider, 1_000L, 1f, listener, Looper.getMainLooper()) }
         }
     }
-    onDispose { runCatching { lm?.removeUpdates(listener) } }
+    onDispose { runBestEffort("stop location updates") { lm?.removeUpdates(listener) } }
   }
   return location
 }

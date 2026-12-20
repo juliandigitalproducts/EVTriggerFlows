@@ -1,8 +1,8 @@
 package de.juliandigitalproducts.evtriggerflows.widget
 
+import androidx.core.net.toUri
 import android.content.Context
 import android.content.Intent
-import android.net.Uri
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Explore
 import androidx.glance.appwidget.cornerRadius
@@ -51,7 +51,7 @@ class CarFinderWidget : GlanceAppWidget() {
           CarFinder.cardinal(context, bearing) + " · " + context.getString(R.string.finder_widget_tap)
       }
     }
-    val open = Intent(Intent.ACTION_VIEW, Uri.parse(MainActivity.DEEP_LINK_FIND_CAR))
+    val open = Intent(Intent.ACTION_VIEW, MainActivity.DEEP_LINK_FIND_CAR.toUri())
       .setClass(context, MainActivity::class.java)
       .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
 

@@ -1,5 +1,6 @@
 package de.juliandigitalproducts.evtriggerflows.core.ble
 
+import androidx.annotation.ChecksSdkIntAtLeast
 import android.os.Build
 import android.security.keystore.KeyGenParameterSpec
 import android.security.keystore.KeyProperties
@@ -12,6 +13,7 @@ import java.security.interfaces.ECPublicKey
 /** A P-256 key for ECDH in the Android Keystore (hardware-backed where available). */
 open class KeystoreEcKey(private val alias: String) {
   /** ECDH keys in the Android Keystore (PURPOSE_AGREE_KEY) need Android 12 / API 31. */
+  @get:ChecksSdkIntAtLeast(api = Build.VERSION_CODES.S)
   val isSupported: Boolean get() = Build.VERSION.SDK_INT >= Build.VERSION_CODES.S
 
   @Synchronized

@@ -20,7 +20,9 @@ them to `EVTriggerFlows-{Phone,Wear}-{arm64-v8a,armeabi-v7a}-X.Y.Z.apk`.
 
 Google Play App Bundles (package `de.juliandigitalproducts.evtriggerflows`, no APK download links, arm64-v8a +
 armeabi-v7a; the workflow names them `EVTriggerFlows-{Phone,Wear}-PlayStore-X.Y.Z.aab` and stores them only in the
-private Forgejo repository `jdaniels/PlayStore-Builds`, never in a public release):
+private Forgejo repository `jdaniels/PlayStore-Builds`, never in a public release; every branch push also builds
+them unsigned, checks that the Play manifest has no `ACCESS_BACKGROUND_LOCATION` and keeps them 7 days as the CI
+artifact `playstore-aab-test`):
 
 ```bash
 ./gradlew -PevtfPlay :app:bundleRelease :wear:bundleRelease
@@ -46,7 +48,7 @@ apart as long as the base stays below 1,000,000. Each release raises the base by
 (1.0.7 had versionCode 8 / watch 1000008), so installed versions update.
 
 Store listing texts and graphics are in `fastlane/metadata/android/` (`tools/play-graphics.py` builds the
-graphics from the emulator screenshots of `tools/ui-shots.sh` and `tools/wear-shots.sh`); the Play Console guide is in [docs/play/](docs/play/PLAY_CONSOLE.md).
+graphics from the emulator screenshots of `tools/ui-shots.sh` and `tools/wear-shots.sh`).
 
 | Module | Purpose |
 |---|---|

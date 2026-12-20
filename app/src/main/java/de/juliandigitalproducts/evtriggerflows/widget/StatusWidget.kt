@@ -127,7 +127,7 @@ private fun values(context: Context, name: String, s: VehicleSnapshot?): StatusV
     inside = s?.let { temp(it.insideTempC) } ?: "--",
     outside = s?.let { temp(it.outsideTempC) } ?: "--",
     charging = charging,
-    chargeText = if (charging && s != null) {
+    chargeText = if (charging) {
       listOfNotNull(
         "${s.chargingPowerKw} kW".takeIf { s.chargingPowerKw > 0 },
         context.getString(R.string.st_full_in_short, formatMinutes(s.minutesToFull)).takeIf { s.minutesToFull > 0 },

@@ -4,7 +4,6 @@ import android.app.NotificationChannel
 import android.app.NotificationManager
 import android.content.Context
 import android.content.pm.ServiceInfo
-import android.os.Build
 import androidx.core.app.NotificationCompat
 import androidx.work.CoroutineWorker
 import androidx.work.ExistingWorkPolicy
@@ -31,7 +30,7 @@ class WatchRunWorker(context: Context, params: WorkerParameters) : CoroutineWork
   override suspend fun getForegroundInfo(): ForegroundInfo {
     val channelId = "evtf_watch_channel"
     val nm = applicationContext.getSystemService(Context.NOTIFICATION_SERVICE) as? NotificationManager
-    if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O && nm != null) {
+    if (nm != null) {
       if (nm.getNotificationChannel(channelId) == null) {
         val channel = NotificationChannel(channelId, applicationContext.getString(R.string.wear_notif_channel_name), NotificationManager.IMPORTANCE_LOW)
         nm.createNotificationChannel(channel)
@@ -43,11 +42,7 @@ class WatchRunWorker(context: Context, params: WorkerParameters) : CoroutineWork
       .setContentText(applicationContext.getString(R.string.wear_notif_running_text))
       .setOngoing(true)
       .build()
-    return if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
-      ForegroundInfo(NOTIFICATION_ID, notification, ServiceInfo.FOREGROUND_SERVICE_TYPE_CONNECTED_DEVICE)
-    } else {
-      ForegroundInfo(NOTIFICATION_ID, notification)
-    }
+    return ForegroundInfo(NOTIFICATION_ID, notification, ServiceInfo.FOREGROUND_SERVICE_TYPE_CONNECTED_DEVICE)
   }
 
   companion object {

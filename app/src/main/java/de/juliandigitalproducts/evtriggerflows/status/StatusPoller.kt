@@ -4,6 +4,7 @@ import android.content.Context
 import androidx.work.ExistingWorkPolicy
 import androidx.work.OneTimeWorkRequestBuilder
 import androidx.work.WorkManager
+import de.juliandigitalproducts.evtriggerflows.core.runBestEffort
 import kotlinx.coroutines.flow.first
 import de.juliandigitalproducts.evtriggerflows.core.EvtfSettings
 import de.juliandigitalproducts.evtriggerflows.core.DemoCar
@@ -72,7 +73,7 @@ object StatusPoller {
     EvtfStore.get(context).updateSettings {
       it.copy(carLat = loc.latitude, carLng = loc.longitude, carLocAt = System.currentTimeMillis())
     }
-    runCatching { de.juliandigitalproducts.evtriggerflows.widget.CarFinderWidget().updateAll(context) }
+    runBestEffort("refresh finder widget") { de.juliandigitalproducts.evtriggerflows.widget.CarFinderWidget().updateAll(context) }
   }
 
   private fun broadcastStatus(context: Context, vehicleId: String, snapshot: VehicleSnapshot) {
@@ -87,7 +88,7 @@ object StatusPoller {
       putExtra(de.juliandigitalproducts.evtriggerflows.core.IntentContract.EXTRA_OUTSIDE_C, snapshot.outsideTempC)
     }
     // Only to the automation apps, not to every installed app (battery, lock state … code review A8).
-    STATUS_RECEIVERS.forEach { pkg -> runCatching { context.sendBroadcast(android.content.Intent(intent).setPackage(pkg)) } }
+    STATUS_RECEIVERS.forEach { pkg -> runBestEffort("broadcast status") { context.sendBroadcast(android.content.Intent(intent).setPackage(pkg)) } }
   }
 
   /** Tasker, MacroDroid, Automate (declared under <queries> in the manifest). */

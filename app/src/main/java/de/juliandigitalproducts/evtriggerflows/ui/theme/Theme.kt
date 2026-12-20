@@ -1,6 +1,5 @@
 package de.juliandigitalproducts.evtriggerflows.ui.theme
 
-import android.os.Build
 import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.material3.ColorScheme
 import androidx.compose.material3.MaterialTheme
@@ -246,7 +245,7 @@ fun EvtfTheme(
   val context = LocalContext.current
   val material = design == UiDesign.MATERIAL
   val colors: ColorScheme = when {
-    dynamicColor && Build.VERSION.SDK_INT >= Build.VERSION_CODES.S ->
+    dynamicColor ->
       if (dark) dynamicDarkColorScheme(context) else dynamicLightColorScheme(context)
     material -> if (dark) MaterialDarkColors else MaterialLightColors
     dark -> DarkColors
@@ -256,7 +255,7 @@ fun EvtfTheme(
   // With Material You, accents follow the wallpaper colours; critical stays red.
   val palette = when {
     material -> materialPalette(colors, dark)
-    dynamicColor && Build.VERSION.SDK_INT >= Build.VERSION_CODES.S -> base.copy(accent = colors.primary)
+    dynamicColor -> base.copy(accent = colors.primary)
     else -> base
   }
   CompositionLocalProvider(LocalEvtfPalette provides palette) {

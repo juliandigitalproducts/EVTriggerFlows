@@ -2,6 +2,7 @@ package de.juliandigitalproducts.evtriggerflows.automation
 
 import android.content.Context
 import com.google.android.gms.wearable.Wearable
+import de.juliandigitalproducts.evtriggerflows.core.runBestEffort
 import kotlinx.coroutines.flow.first
 import de.juliandigitalproducts.evtriggerflows.action.ActionInfo
 import de.juliandigitalproducts.evtriggerflows.action.CommandDispatcher
@@ -32,6 +33,6 @@ object ActionRunner {
       // The watch shows a toast: keep it short ("Bluetooth is off.", "Vehicle not in range.").
       is CommandResult.Failure -> "0|$label: ${de.juliandigitalproducts.evtriggerflows.action.UnavailableText.short(context, result)}"
     }
-    runCatching { Wearable.getMessageClient(context).sendMessage(node, WearContract.MSG_RESULT, text.toByteArray()) }
+    runBestEffort("send command result") { Wearable.getMessageClient(context).sendMessage(node, WearContract.MSG_RESULT, text.toByteArray()) }
   }
 }

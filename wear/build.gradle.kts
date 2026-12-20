@@ -47,6 +47,7 @@ android {
 
   defaultConfig {
     applicationId = evtfApplicationId
+    testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     minSdk = 30
     targetSdk = 37
     versionCode = wearVersionBase * 10 + 3
@@ -117,6 +118,12 @@ androidComponents {
 }
 
 dependencies {
+  androidTestImplementation(platform(libs.androidx.compose.bom))
+  androidTestImplementation(libs.androidx.ui.test.junit4)
+  androidTestImplementation(libs.androidx.test.runner)
+  androidTestImplementation(libs.androidx.test.ext.junit)
+  debugImplementation(libs.androidx.ui.test.manifest)
+
   implementation(project(":core"))
   implementation(libs.androidx.work.runtime.ktx)
 

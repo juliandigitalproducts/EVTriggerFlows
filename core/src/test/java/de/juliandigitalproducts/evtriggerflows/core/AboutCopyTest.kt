@@ -52,19 +52,18 @@ class AboutCopyTest {
     val en = read("app/src/main/res/values/strings.xml")
     val de = read("app/src/main/res/values-de/strings.xml")
     assertEquals(
-      "https://juliandigitalproducts.de/datenschutzerklaerung/",
+      "https://evtriggerflows.de/datenschutzerklaerung/",
       stringValue(en, "about_privacy_url"),
     )
     assertEquals("Open source licenses", stringValue(en, "about_licenses"))
     assertEquals("Open-Source-Lizenzen", stringValue(de, "about_licenses"))
     assertEquals("Privacy policy", stringValue(en, "about_privacy"))
     assertEquals("Datenschutzerklärung", stringValue(de, "about_privacy"))
-    // The source code link stays disabled until the GitHub repository is public.
-    assertEquals("GitHub (soon)", stringValue(en, "github_soon"))
-    assertEquals("GitHub (bald)", stringValue(de, "github_soon"))
+    assertEquals("Source code", stringValue(en, "about_source"))
+    assertEquals("Quellcode", stringValue(de, "about_source"))
+    assertEquals("https://git.juliandigitalproducts.de/jdaniels/EVTriggerFlows", stringValue(en, "about_source_url"))
     assertEquals("Notices", stringValue(en, "about_notices"))
     assertEquals("Hinweise (NOTICE)", stringValue(de, "about_notices"))
-    assertTrue(read("docs/play/PLAY_CONSOLE.md").contains(stringValue(en, "about_privacy_url")))
   }
 
   @Test

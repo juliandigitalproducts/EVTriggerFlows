@@ -7,6 +7,7 @@ import android.os.Handler
 import android.os.Looper
 import android.widget.Toast
 import androidx.glance.appwidget.updateAll
+import de.juliandigitalproducts.evtriggerflows.core.runBestEffort
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import de.juliandigitalproducts.evtriggerflows.R
@@ -133,7 +134,7 @@ object CommandDispatcher {
       // Show the new state (seat level, lock, volume …) right away; the next status read confirms it.
       val store = de.juliandigitalproducts.evtriggerflows.data.EvtfStore.get(context)
       store.updateSnapshot(vehicle.id) { it?.after(action, plan.value) }
-      runCatching { de.juliandigitalproducts.evtriggerflows.widget.StatusWidget().updateAll(context) }
+      runBestEffort("refresh status widget") { de.juliandigitalproducts.evtriggerflows.widget.StatusWidget().updateAll(context) }
     }
     feedback(context, action, result, source, inForeground)
     return result
@@ -149,9 +150,9 @@ object CommandDispatcher {
         de.juliandigitalproducts.evtriggerflows.core.DemoCar.next(stored, action, number, System.currentTimeMillis())
       },
     )
-    runCatching { de.juliandigitalproducts.evtriggerflows.widget.StatusWidget().updateAll(context) }
+    runBestEffort("refresh status widget") { de.juliandigitalproducts.evtriggerflows.widget.StatusWidget().updateAll(context) }
     // The watch shows the demo car too, also right after a tap on the watch.
-    runCatching { de.juliandigitalproducts.evtriggerflows.wear.WearPush.pushStatus(context, next, de.juliandigitalproducts.evtriggerflows.core.DemoCar.vehicle.name) }
+    runBestEffort("send watch status") { de.juliandigitalproducts.evtriggerflows.wear.WearPush.pushStatus(context, next, de.juliandigitalproducts.evtriggerflows.core.DemoCar.vehicle.name) }
     val result = CommandResult.Success
     feedback(context, action, result, source, inForeground)
     return result

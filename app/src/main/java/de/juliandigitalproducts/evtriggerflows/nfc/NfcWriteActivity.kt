@@ -32,6 +32,7 @@ import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.lifecycleScope
+import de.juliandigitalproducts.evtriggerflows.core.runBestEffort
 import kotlinx.coroutines.launch
 import de.juliandigitalproducts.evtriggerflows.R
 import de.juliandigitalproducts.evtriggerflows.core.EvtfAction
@@ -107,11 +108,11 @@ class NfcWriteActivity : ComponentActivity() {
     val flags = NfcAdapter.FLAG_READER_NFC_A or NfcAdapter.FLAG_READER_NFC_B or
       NfcAdapter.FLAG_READER_NFC_F or NfcAdapter.FLAG_READER_NFC_V or
       NfcAdapter.FLAG_READER_SKIP_NDEF_CHECK
-    runCatching { adapter?.enableReaderMode(this, { tag -> onTag(tag) }, flags, null) }
+    runBestEffort("enable NFC reader") { adapter?.enableReaderMode(this, { tag -> onTag(tag) }, flags, null) }
   }
 
   private fun disableReader() {
-    runCatching { adapter?.disableReaderMode(this) }
+    runBestEffort("disable NFC reader") { adapter?.disableReaderMode(this) }
   }
 
   private fun onTag(tag: Tag) {

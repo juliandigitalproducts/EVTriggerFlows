@@ -1,7 +1,7 @@
 package de.juliandigitalproducts.evtriggerflows.ui.screens
 
+import androidx.core.net.toUri
 import android.content.Intent
-import android.net.Uri
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
@@ -30,6 +30,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import de.juliandigitalproducts.evtriggerflows.BuildConfig
 import de.juliandigitalproducts.evtriggerflows.R
+import de.juliandigitalproducts.evtriggerflows.core.runBestEffort
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -63,8 +64,7 @@ fun AboutScreen(onBack: () -> Unit, onOpenLicenses: () -> Unit, onOpenNotices: (
       LinkRow(stringResource(R.string.about_privacy), Icons.Filled.Policy) {
         context.openAboutUrl(privacyUrl)
       }
-      // Source code is not public yet: shown, but not clickable.
-      LinkRow(stringResource(R.string.github_soon), Icons.Filled.Code, enabled = false) {}
+      SourceCodeLink()
       LinkRow(stringResource(R.string.about_website), Icons.Filled.Public) {
         context.openAboutUrl(websiteUrl)
       }
@@ -73,6 +73,15 @@ fun AboutScreen(onBack: () -> Unit, onOpenLicenses: () -> Unit, onOpenNotices: (
   }
 }
 
+@Composable
+internal fun SourceCodeLink() {
+  val context = LocalContext.current
+  val url = stringResource(R.string.about_source_url)
+  LinkRow(stringResource(R.string.about_source), Icons.Filled.Code) {
+    context.openAboutUrl(url)
+  }
+}
+
 private fun android.content.Context.openAboutUrl(url: String) {
-  runCatching { startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(url))) }
+  runBestEffort("open about link") { startActivity(Intent(Intent.ACTION_VIEW, url.toUri())) }
 }

@@ -1,10 +1,10 @@
-package de.juliandigitalproducts.evtriggerflows.core
+package de.juliandigitalproducts.evtriggerflows.action
 
+import androidx.core.net.toUri
 import android.content.Context
 import android.content.Intent
 import android.net.Uri
-
-enum class NavigationApp { TESLA, GOOGLE_MAPS, WAZE }
+import de.juliandigitalproducts.evtriggerflows.core.NavigationApp
 
 object DeepLinks {
   const val TESLA_PACKAGE = "com.teslamotors.tesla"
@@ -18,7 +18,7 @@ object DeepLinks {
 
   fun teslaSection(context: Context, vararg paths: String): Intent {
     for (path in paths) {
-      val intent = Intent(Intent.ACTION_VIEW, Uri.parse("tesla://$path")).apply {
+      val intent = Intent(Intent.ACTION_VIEW, "tesla://$path".toUri()).apply {
         setPackage(TESLA_PACKAGE)
         addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
       }
@@ -31,14 +31,14 @@ object DeepLinks {
     val encoded = Uri.encode(query)
     val preferred = when (app) {
       NavigationApp.GOOGLE_MAPS ->
-        Intent(Intent.ACTION_VIEW, Uri.parse("google.navigation:q=$encoded")).setPackage(GOOGLE_MAPS_PACKAGE)
+        Intent(Intent.ACTION_VIEW, "google.navigation:q=$encoded".toUri()).setPackage(GOOGLE_MAPS_PACKAGE)
       NavigationApp.WAZE ->
-        Intent(Intent.ACTION_VIEW, Uri.parse("https://waze.com/ul?q=$encoded&navigate=yes")).setPackage(WAZE_PACKAGE)
+        Intent(Intent.ACTION_VIEW, "https://waze.com/ul?q=$encoded&navigate=yes".toUri()).setPackage(WAZE_PACKAGE)
       NavigationApp.TESLA -> return teslaShare(context, query)
     }.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
     if (preferred.resolveActivity(context.packageManager) != null) return preferred
     // Chosen navigation app not installed: let any maps app handle it.
-    return Intent(Intent.ACTION_VIEW, Uri.parse("geo:0,0?q=$encoded")).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+    return Intent(Intent.ACTION_VIEW, "geo:0,0?q=$encoded".toUri()).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
   }
 
   /** Share the destination to the Tesla app (send-to-car), like the Android share sheet. */
@@ -70,11 +70,11 @@ object DeepLinks {
 
   /** Tesla app not installed: open its Play Store page (or the web page without a store). */
   private fun storeFallback(context: Context): Intent {
-    val market = Intent(Intent.ACTION_VIEW, Uri.parse("market://details?id=$TESLA_PACKAGE")).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+    val market = Intent(Intent.ACTION_VIEW, "market://details?id=$TESLA_PACKAGE".toUri()).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
     return if (market.resolveActivity(context.packageManager) != null) market
     else webFallback("https://play.google.com/store/apps/details?id=$TESLA_PACKAGE")
   }
 
   private fun webFallback(url: String) =
-    Intent(Intent.ACTION_VIEW, Uri.parse(url)).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+    Intent(Intent.ACTION_VIEW, url.toUri()).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
 }

@@ -101,7 +101,7 @@ private fun derivedFloat(compass: State<CompassReading>): State<Float> =
 private const val SMOOTHING = .18
 
 private fun screenRotation(context: Context): Int =
-  runCatching { context.display?.rotation }.getOrNull() ?: Surface.ROTATION_0
+  runCatching { context.display.rotation }.getOrNull() ?: Surface.ROTATION_0
 
 /** Axes for SensorManager.remapCoordinateSystem: follow the screen rotation, and use the camera axis when upright. */
 private fun axesFor(rotation: Int, upright: Boolean): Pair<Int, Int> {

@@ -28,6 +28,7 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.core.content.ContextCompat
 import androidx.fragment.app.FragmentActivity
+import de.juliandigitalproducts.evtriggerflows.core.runBestEffort
 import kotlinx.coroutines.launch
 import de.juliandigitalproducts.evtriggerflows.R
 import de.juliandigitalproducts.evtriggerflows.action.ActionExecutor
@@ -104,7 +105,7 @@ fun ActionHost(
   fun explain(reason: Unavailable) = when (reason) {
     Unavailable.BLE_FEATURES_OFF -> snack(texts.bleFeatures, texts.turnOn) { vm.updateSettings { it.copy(experimentalBle = true) } }
     Unavailable.BLUETOOTH_OFF -> snack(texts.bluetooth, texts.turnOn) {
-      runCatching { context.startActivity(Intent(Settings.ACTION_BLUETOOTH_SETTINGS)) }
+      runBestEffort("open Bluetooth settings") { context.startActivity(Intent(Settings.ACTION_BLUETOOTH_SETTINGS)) }
     }
     Unavailable.NO_VEHICLE -> snack(texts.noVehicle, texts.addVehicle, onAction = onAddVehicle)
     Unavailable.OUT_OF_RANGE -> snack(texts.outOfRange, null)

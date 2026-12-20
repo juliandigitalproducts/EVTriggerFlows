@@ -20,6 +20,7 @@ import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.LifecycleResumeEffect
 import de.juliandigitalproducts.evtriggerflows.R
 import de.juliandigitalproducts.evtriggerflows.automation.BackgroundLaunch
+import de.juliandigitalproducts.evtriggerflows.core.runBestEffort
 
 /**
  * "Open apps on the phone": watch taps and automations can only open the Tesla app / navigation while EV Trigger Flows
@@ -48,7 +49,7 @@ fun OverlayPermissionCard(modifier: Modifier = Modifier) {
       )
       if (!granted) {
         Button(
-          onClick = { runCatching { context.startActivity(BackgroundLaunch.settingsIntent(context)) } },
+          onClick = { runBestEffort("open overlay settings") { context.startActivity(BackgroundLaunch.settingsIntent(context)) } },
           modifier = Modifier.padding(top = 8.dp),
         ) { Text(stringResource(R.string.overlay_button)) }
         Text(

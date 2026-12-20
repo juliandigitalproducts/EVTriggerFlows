@@ -1,5 +1,6 @@
 package de.juliandigitalproducts.evtriggerflows.wear
 
+import androidx.compose.runtime.mutableLongStateOf
 import android.os.Bundle
 import androidx.compose.foundation.Canvas
 import androidx.compose.runtime.produceState
@@ -9,6 +10,7 @@ import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.PathEffect
 import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.drawscope.Stroke
+import de.juliandigitalproducts.evtriggerflows.core.runBestEffort
 import kotlinx.coroutines.delay
 import de.juliandigitalproducts.evtriggerflows.core.VehicleSnapshot
 import de.juliandigitalproducts.evtriggerflows.core.projected
@@ -125,7 +127,7 @@ private fun WearApp() {
   val paired = vin.isNotBlank() && de.juliandigitalproducts.evtriggerflows.core.Vin.normalize(vin) in pairedVins.orEmpty()
   // Critical actions (unlock, trunk …) need a second tap within a few seconds.
   var armed by remember { mutableStateOf<String?>(null) }
-  var armedAt by remember { mutableStateOf(0L) }
+  var armedAt by remember { mutableLongStateOf(0L) }
   var running by remember { mutableStateOf<String?>(null) }
 
   var pendingAfterPerm by remember { mutableStateOf<(() -> Unit)?>(null) }
@@ -178,7 +180,7 @@ private fun WearApp() {
     }
     messages.addListener(resultListener)
     scope.launch {
-      runCatching {
+      runBestEffort("load watch data") {
         val buffer = client.dataItems.await()
         for (item in buffer) apply(item)
         buffer.release()

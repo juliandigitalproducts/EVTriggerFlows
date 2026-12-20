@@ -83,10 +83,11 @@
     <string name="about_licenses">Open source licenses</string>
     <string name="about_privacy">Privacy policy</string>
     <string name="about_notices">Notices</string>
-    <string name="about_privacy_url" translatable="false">https://juliandigitalproducts.de/datenschutzerklaerung/</string>
+    <string name="about_privacy_url" translatable="false">https://evtriggerflows.de/datenschutzerklaerung/</string>
     <string name="about_website">Website</string>
     <string name="about_website_url" translatable="false">https://evtriggerflows.de/</string>
-    <string name="github_soon">GitHub (soon)</string>
+    <string name="about_source">Source code</string>
+    <string name="about_source_url" translatable="false">https://git.juliandigitalproducts.de/jdaniels/EVTriggerFlows</string>
     <string name="about_notice_body">EV Trigger Flows is licensed under the PolyForm Noncommercial License 1.0.0 (https://polyformproject.org/licenses/noncommercial/1.0.0). See the LICENSE file. The source code is publicly viewable. Commercial use requires a separate written license from Julian Digital Products. Copyright (C) 2026 Julian Digital Products. The license does not grant any rights to use the names \"EV Trigger Flows\" and \"Julian Digital Products\", or the app\'s logo and icons.\n\nEV Trigger Flows is not affiliated with, endorsed by, or sponsored by Tesla, Inc. \"Tesla\", \"Model 3\", \"Model Y\", \"Model S\", \"Model X\" and \"Cybertruck\" are trademarks of Tesla, Inc., used only to describe compatibility. Bluetooth® is a registered trademark of Bluetooth SIG, Inc.\n\nThe BLE features follow the publicly documented Tesla vehicle command protocol (https://github.com/teslamotors/vehicle-command, Apache License 2.0). Any protocol buffer definitions or protocol details derived from that project remain under the Apache License 2.0.\n\nOpen-source components and the Google Play services library are both listed under Open source licenses. The Google Play services library is proprietary (Android SDK / Google Play services terms). The same list, with versions and links, is in THIRD_PARTY_NOTICES.md. The Protocol Buffers runtime (BSD 3-Clause, Copyright 2008 Google Inc.) and the kotlinx.coroutines NOTICE (Copyright 2016-2024 JetBrains s.r.o and contributors) are shown in full under Open source licenses. Google Maps, Waze and the Tesla app are not bundled; EV Trigger Flows only opens them with an Android intent. Images and graphics (logo, launcher and store graphics) are the author\'s own works.</string>
 
     <string name="vehicle_add">Add vehicle</string>
@@ -189,12 +190,21 @@
     <string name="fail_no_vehicle">No vehicle set up. Add your car in EV Trigger Flows first.</string>
     <string name="setup_ble_permission">EV Trigger Flows needs the Bluetooth (nearby devices) permission for BLE automations. Tap to open EV Trigger Flows.</string>
     <string name="scheduled_in">Scheduled in about %1$d min</string>
+    <string name="scheduled_too_many">Too many scheduled actions are waiting (at most %1$d). This one was not scheduled.</string>
     <string name="evtf_now_active">EV Trigger Flows is active</string>
     <string name="evtf_now_passive">EV Trigger Flows is passive</string>
     <string name="shortcut_set_active">EV Trigger Flows active</string>
     <string name="shortcut_set_passive">EV Trigger Flows passive</string>
     <string name="create_shortcut_title">EV Trigger Flows shortcut</string>
-    <string name="create_shortcut_desc">Pick an action. The shortcut contains your EV Trigger Flows token, so the app you create it in can run it as a trusted trigger.</string>
+    <string name="create_shortcut_desc">Pick an action. The shortcut gets its own key for exactly this action and value, so the app you create it in can run it as a trusted trigger. You can revoke it any time under Automation.</string>
+    <string name="create_shortcut_confirm_title">Allow this app?</string>
+    <string name="create_shortcut_confirm_text">%1$s (%2$s) may then run „%3$s“ without asking. Only allow apps you installed yourself and trust.</string>
+    <string name="create_shortcut_unknown_app">Unknown app</string>
+    <string name="create_shortcut_allow">Allow</string>
+    <string name="automation_grants_title">Apps with access</string>
+    <string name="automation_grants_desc">Shortcuts you created in other apps (Tasker, launchers). Each one only runs its action with its value.</string>
+    <string name="automation_grants_empty">No app has access.</string>
+    <string name="automation_grant_revoke">Revoke</string>
     <string name="settings_automation">Automation (Routines, Tasker)</string>
     <string name="automation_intro">Samsung Routines, the launcher and widgets start EV Trigger Flows shortcuts. They carry your personal EV Trigger Flows token, so EV Trigger Flows trusts them. Other apps, links and foreign NFC tags have no token and may only run Basic actions plus what you allow below.</string>
     <string name="automation_notify_desc">Allow notifications so EV Trigger Flows can show results and ask for confirmations when a routine runs.</string>
@@ -226,7 +236,7 @@
     <string name="status_asleep">car asleep, battery from earlier</string>
     <string name="create_shortcut_for">For: %1$s</string>
     <string name="menu_routines_title">Samsung Routines</string>
-    <string name="menu_routines_desc">Extra actions for routines (up to %1$d more on this device). The launcher menu keeps showing only the 4 actions above.</string>
+    <string name="menu_routines_desc">Choose extra actions for routines (device limit: %1$d). The launcher menu still shows only the four actions above.</string>
     <string name="routines_hint_title">⚠️ Samsung Routines: which actions are available?</string>
     <string name="routines_hint_text">Routines can only start actions that EV Trigger Flows publishes as app shortcuts: the up to 4 actions of the icon menu, plus the extra routine actions chosen under Settings → Menu &amp; widgets → Samsung Routines. Actions with a value (address, charge limit …) can\'t be used there. If an extra action doesn\'t show up in Routines on your device, only the 4 icon-menu actions work: put the ones you need into the icon menu.</string>
     <string name="overlay_title">Open apps on the phone (watch &amp; automations)</string>
@@ -321,6 +331,7 @@
     <string name="report_share">Share (e-mail, messenger …)</string>
     <string name="report_privacy">You choose where the report goes (share or copy). The VIN is shortened; no keys or tokens are included.</string>
     <string name="report_send">Send report</string>
+    <string name="watch_start_assistant">Start %1$s</string>
     <string name="wear_pair_title">Pair watch</string>
     <string name="wear_pair_card_desc">Pair the watch\'s own key with the car, so it works without the phone. Guided from here.</string>
     <string name="wear_pair_intro">The watch gets its own key (independent of the phone and the Tesla app). This assistant controls the watch from here: it shows what is missing, tests the connection and pairs. Keep EV Trigger Flows installed on the watch and the watch close to the car.</string>
@@ -415,7 +426,10 @@
     <string name="finder_age_now">just now</string>
     <string name="finder_age_minutes">%1$d min ago</string>
     <string name="finder_age_hours">%1$d h ago</string>
-    <string name="finder_age_days">%1$d days ago</string>
+    <plurals name="finder_age_days">
+        <item quantity="one">%1$d day ago</item>
+        <item quantity="other">%1$d days ago</item>
+    </plurals>
     <string name="finder_widget_label">EV Trigger Flows find my car</string>
     <string name="finder_widget_no_car">No car position yet</string>
     <string name="finder_widget_no_gps">No location</string>
@@ -481,15 +495,15 @@
     <string name="wear_complications_desc">On the watch, long-press the watch face → Edit → Complications → EV Trigger Flows. Status values are offered separately: battery, range, inside and outside temperature, lock state. The four action slots run the action chosen here.</string>
     <string name="wear_complication_slot">EV Trigger Flows action %1$d</string>
     <string name="wear_actions_title">Actions on the watch</string>
-    <string name="wear_actions_desc">The first %1$d chosen actions appear as tiles, the others in the list (swipe left).</string>
+    <string name="wear_actions_desc">Your first selections appear as tiles (limit: %1$d). Swipe left to see the rest in the list.</string>
     <string name="widget_status_inside">Inside</string>
     <string name="widget_status_outside">Outside</string>
     <string name="widget_status_range">Range</string>
     <string name="widget_status_battery">Battery</string>
     <string name="widget_status_unknown">Not read yet</string>
     <string name="widget_status_description">Battery, range, inside and outside temperature, charging and lock state, in every size.</string>
-    <string name="menu_count">%1$d of %2$d chosen</string>
-    <string name="menu_count_plain">%1$d set up</string>
+    <string name="menu_count">Selected %1$d / %2$d</string>
+    <string name="menu_count_plain">Configured: %1$d</string>
     <string name="settings_design">Design</string>
     <string name="settings_design_desc">Neon: glowing lines (standard). Material: calm Material 3 surfaces and a painted car that looks like the real one. Both in light and dark.</string>
     <string name="design_neon">Neon (standard)</string>

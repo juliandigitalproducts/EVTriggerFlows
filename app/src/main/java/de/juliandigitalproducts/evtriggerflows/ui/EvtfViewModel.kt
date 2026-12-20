@@ -3,6 +3,7 @@ package de.juliandigitalproducts.evtriggerflows.ui
 import android.app.Application
 import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.viewModelScope
+import de.juliandigitalproducts.evtriggerflows.core.runBestEffort
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.combine
@@ -154,7 +155,7 @@ class EvtfViewModel(app: Application) : AndroidViewModel(app) {
     ShortcutSync.refresh(getApplication())
     // Only re-plan when the read interval changed: REPLACE restarts the countdown on every settings write.
     if (StatusPoller.minutesFor(before) != StatusPoller.minutesFor(after)) StatusPoller.sync(getApplication(), after)
-    runCatching {
+    runBestEffort("refresh widgets") {
       ActionsWidget().updateAll(getApplication())
       StatusWidget().updateAll(getApplication())
       de.juliandigitalproducts.evtriggerflows.widget.CarFinderWidget().updateAll(getApplication())
@@ -168,7 +169,7 @@ class EvtfViewModel(app: Application) : AndroidViewModel(app) {
     val snap = runCatching {
       kotlinx.coroutines.withContext(Dispatchers.IO) { StatusPoller.pollNow(getApplication(), wake = wake) }
     }.getOrNull()
-    if (snap != null) runCatching { StatusWidget().updateAll(getApplication()) }
+    if (snap != null) runBestEffort("refresh status widget") { StatusWidget().updateAll(getApplication()) }
     _refreshing.value = false
     onDone(snap != null)
   }
@@ -179,8 +180,17 @@ class EvtfViewModel(app: Application) : AndroidViewModel(app) {
     // Requests queued with the old token's trust must not run any more.
     androidx.work.WorkManager.getInstance(getApplication()).cancelAllWorkByTag(de.juliandigitalproducts.evtriggerflows.automation.ActionLauncher.WORK_TAG)
     ShortcutSync.refresh(getApplication())
-    runCatching { ActionsWidget().updateAll(getApplication()) }
+    runBestEffort("refresh actions widget") { ActionsWidget().updateAll(getApplication()) }
     onDone()
+  }
+
+  /** Grants for other apps (code review E1). */
+  val grants = store.grants
+
+  fun revokeGrant(id: String) = viewModelScope.launch {
+    store.revokeGrant(id)
+    // Requests queued under that grant's trust must not run any more.
+    androidx.work.WorkManager.getInstance(getApplication()).cancelAllWorkByTag(de.juliandigitalproducts.evtriggerflows.automation.ActionLauncher.WORK_TAG)
   }
 
   /** Invalidates every NFC tag written so far. */
@@ -294,7 +304,7 @@ class EvtfViewModel(app: Application) : AndroidViewModel(app) {
     if (on) store.saveSnapshot(de.juliandigitalproducts.evtriggerflows.core.DemoCar.VEHICLE_ID, de.juliandigitalproducts.evtriggerflows.core.DemoCar.start(System.currentTimeMillis()))
     store.updateSettings { it.copy(demoMode = on) }
     StatusPoller.sync(getApplication(), store.settings.first())
-    runCatching { StatusWidget().updateAll(getApplication()) }
+    runBestEffort("refresh status widget") { StatusWidget().updateAll(getApplication()) }
   }
 
   /** Only the tab is stored: no shortcut, widget, watch or background-read refresh on every tab switch. */
